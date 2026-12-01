@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
 <script id="gs-yt-api" src="https://www.youtube.com/iframe_api" async></script>
+<script>
+// If this page is shown somewhere that blocks embedded Google Maps, drop the map
+// frame so the "Open the studio in Google Maps" link underneath shows instead.
+document.addEventListener("securitypolicyviolation", function (e) {
+  if (/google\./.test(e.blockedURI || "")) document.querySelectorAll(".foot-map iframe").forEach(function (f) { f.remove(); });
+});
+</script>
 <script src="../vendor/support.js"></script>
 <link rel="stylesheet" href="../vendor/mobile.css">
 <script src="../vendor/mobile.js" defer></script>
@@ -27,7 +34,7 @@
   @keyframes gs-fade { from{opacity:0} to{opacity:1} }
   @keyframes gs-fadeup { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
   @keyframes gs-marquee { to { transform: translateX(-50%); } }
-  body { margin:0; -webkit-font-smoothing:antialiased; background:#12191C; color:#F4ECE2; }
+  body { margin:0; -webkit-font-smoothing:antialiased; background:#000000; color:#F4ECE2; }
   ::selection { background: var(--accent, #f46530); color: var(--accent-fg, #140B06); }
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--accent, #f46530); }
@@ -49,6 +56,10 @@
   [data-stagger].is-in > *:nth-child(3){ animation-delay:160ms; }
   [data-stagger].is-in > *:nth-child(4){ animation-delay:240ms; }
   .hover-underline { position:relative; }
+  .nav-links a { transition: color .25s; }
+  .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
+  .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+  .nav-links a:hover { color: var(--fg); }
   .hover-underline::after { content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .5s cubic-bezier(.16,1,.3,1); }
   .hover-underline:hover::after { transform:scaleX(1); transform-origin:left; }
   .yellow-tint { position:relative; isolation:isolate; }
@@ -72,9 +83,8 @@
 </style>
 </helmet>
 
-<div id="gs-root" style="--bg:#12191C;--fg:#F4ECE2;--surface:#0F1517;--surface2:#262F33;--muted:#8E9799;--muted2:#ABB2B3;--border:#2A3437;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
+<div id="gs-root" style="--bg:#000000;--fg:#F4ECE2;--surface:#0A0A0A;--surface2:#1A1A1A;--muted:#A8A8A8;--muted2:#D0D0D0;--border:#262626;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
 
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
     <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
@@ -95,9 +105,9 @@
   <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb, var(--bg) 72%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
       <a href="../index.html" aria-label="GraySpark Audio — home" style="display:flex;align-items:center;line-height:0;">
-        <img src="../assets/grayspark-logo.png" alt="GraySpark Audio" style="height:52px;width:auto;display:block;">
+        <img src="../assets/grayspark-audio-logo.png" alt="Gray Spark Audio" style="height:58px;width:auto;display:block;">
       </a>
-      <nav class="nav-links" style="display:flex;gap:26px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);">
+      <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline" style="color:var(--accent);">AI Audio</a>
         <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
@@ -106,8 +116,7 @@
         <a href="../pr/index.html" class="hover-underline">PR</a>
         <a href="../contact/index.html" class="hover-underline">Contact</a>
       </nav>
-      <a href="#pilot" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;" style-hover="filter:brightness(1.1)">
-        <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Free pilot
+      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
@@ -125,15 +134,13 @@
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
 
     <div class="gs-fadein" style="position:absolute;top:96px;left:24px;z-index:10;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">
-      <span class="gs-rec-dot" style="width:10px;height:10px;border-radius:50%;background:var(--accent);"></span>
       <a href="../index.html">Home</a><span style="color:rgba(255,255,255,.45);">/</span><span style="color:#fff;">AI Voiceover, SFX &amp; Music</span>
     </div>
-    <div class="gs-fadein hide-mobile" style="position:absolute;top:96px;right:24px;z-index:10;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:#fff;text-align:right;background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">Audiobooks &middot; Microdramas<br><span style="color:var(--accent);">Game sound</span></div>
 
     <div class="hero-body" style="position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 24px 28px;max-width:1440px;margin:0 auto;">
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">AI-assisted audio production at scale.</h1>
       <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;">
-        <p class="gs-fadein" style="max-width:52ch;font-size:clamp(16px,1.4vw,20px);line-height:1.7;color:rgba(255,255,255,.78);margin:0;text-wrap:pretty;">AI voiceover, sound design and original music for audiobooks, microdramas and game sound. End-to-end audio production for narrative content.</p>
+        <p class="gs-fadein" style="max-width:52ch;font-size:clamp(16px,1.4vw,20px);line-height:1.7;color:rgba(255,255,255,.86);margin:0;text-wrap:pretty;">AI voiceover, sound design and original music for audiobooks, microdramas and game sound. End-to-end audio production for narrative content.</p>
         <div class="gs-fadein" style="display:flex;flex-wrap:wrap;gap:12px;">
           <a href="#pilot" style="display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;padding:16px 24px;" style-hover="filter:brightness(1.12)">Start a free pilot &rarr;</a>
         </div>
@@ -147,13 +154,13 @@
       <div data-reveal style="text-align:center;margin-bottom:44px;">
         <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 16px;">Hear the difference</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,5vw,76px);line-height:.96;letter-spacing:-.01em;margin:0;">Raw AI voice vs.<br>our <span style="color:var(--accent);font-style:italic;">finished</span> version.</h2>
-        <p class="reveal" style="margin:20px auto 0;max-width:52ch;color:color-mix(in srgb, var(--fg) 68%, transparent);line-height:1.75;font-size:15px;">Same script. Same thirty seconds. The only difference is what happens after the model hands it over.</p>
+        <p class="reveal" style="margin:20px auto 0;max-width:52ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:15px;">Same script. Same thirty seconds. The only difference is what happens after the model hands it over.</p>
       </div>
 
       <div data-reveal class="reveal-scale" style="border:1px solid var(--border);background:var(--bg);box-shadow:0 40px 90px rgba(0,0,0,.35);">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
           <span style="display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.28em;color:var(--muted);">
-            <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>A/B &mdash; microdrama ep. 014 &middot; 00:30
+            A/B &mdash; microdrama ep. 014 &middot; 00:30
           </span>
           <div style="display:flex;border:1px solid var(--border);">
             <button type="button" data-ab="a" onClick="{{ pickAB }}" style="{{ tabAStyle }}">A &mdash; Raw AI</button>
@@ -184,7 +191,6 @@
               </div>
             </sc-for>
           </div>
-          <p style="margin:20px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);">Visual mockup &mdash; drop in the two 30-second files to make this play for real.</p>
         </div>
       </div>
     </div>
@@ -195,7 +201,6 @@
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">01 / Samples</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">What we produce.</h2>
         </div>
         <p class="reveal" style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">press play &darr;</p>
@@ -223,9 +228,8 @@
   <section id="what" style="padding:88px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="margin-bottom:48px;">
-        <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">02 / What we do</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:22ch;">How it works.</h2>
-        <p class="reveal" style="margin:24px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 70%, transparent);line-height:1.8;font-size:15px;">Three disciplines that only work together. Taken separately they are services; taken together they are one pipeline.</p>
+        <p class="reveal" style="margin:24px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;">Three disciplines that only work together. Taken separately they are services; taken together they are one pipeline.</p>
       </div>
       <div data-reveal style="border-top:1px solid var(--border);">
         <sc-for list="{{ pipeline }}" as="p" hint-placeholder-count="3">
@@ -235,7 +239,7 @@
               <div style="min-width:0;">
                 <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3vw,44px);line-height:1.02;letter-spacing:-.01em;">{{ p.name }}</p>
                 <div style="margin-top:18px;height:1px;width:56px;background:var(--accent);"></div>
-                <p style="margin:20px 0 0;color:color-mix(in srgb, var(--fg) 68%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">{{ p.body }}</p>
+                <p style="margin:20px 0 0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">{{ p.body }}</p>
               </div>
               <div style="border:1px solid var(--border);background:var(--bg);padding:20px;display:flex;align-items:center;gap:16px;">
                 <button type="button" aria-label="Play sample" style="width:44px;height:44px;flex:none;border-radius:50%;background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;font-size:12px;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">&#9654;</button>
@@ -271,20 +275,15 @@
   <section id="solve" style="padding:88px 24px;border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="margin-bottom:48px;">
-        <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">03 / What we solve for you</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:20ch;">Why work with us.</h2>
       </div>
       <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1px;padding:1px;">
         <sc-for list="{{ solve }}" as="s" hint-placeholder-count="3">
           <div class="hover-lift" style="background:var(--bg);outline:1px solid var(--border);padding:40px 32px;display:flex;flex-direction:column;gap:18px;min-height:340px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">{{ s.num }}</span>
-              <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>
-            </div>
             <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,2.4vw,34px);line-height:1.02;">{{ s.name }}</p>
             <p style="margin:0;font-family:var(--script);font-size:26px;color:var(--accent);transform:rotate(-1deg);">{{ s.hook }}</p>
             <div style="height:1px;width:48px;background:var(--accent);"></div>
-            <p style="margin:0;color:color-mix(in srgb, var(--fg) 68%, transparent);line-height:1.8;font-size:14px;text-wrap:pretty;">{{ s.body }}</p>
+            <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:14px;text-wrap:pretty;">{{ s.body }}</p>
           </div>
         </sc-for>
       </div>
@@ -295,10 +294,9 @@
   <section id="about" style="padding:88px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
     <div data-reveal class="two-col" style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;">
       <div class="reveal-left">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 20px;">04 / About Gray Spark</p>
         <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,4.6vw,72px);line-height:.96;letter-spacing:-.01em;margin:0;max-width:18ch;">About Gray Spark Audio.</h2>
-        <p style="margin:28px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 72%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">We&rsquo;re Gray Spark Audio, a recording studio in Pune specializing in the Art of Sound. Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai.</p>
-        <p style="margin:20px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 72%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">Home to six state-of-the-art studios, we serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions &mdash; delivering convenience and quality under one roof.</p>
+        <p style="margin:28px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">We&rsquo;re Gray Spark Audio, a recording studio in Pune specializing in the Art of Sound. Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai.</p>
+        <p style="margin:20px 0 0;max-width:56ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">Home to six state-of-the-art studios, we serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions &mdash; delivering convenience and quality under one roof.</p>
         <a href="../facility/index.html" class="hover-underline" style="margin-top:28px;display:inline-flex;align-self:flex-start;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">See the facility &rarr;</a>
       </div>
       <div class="reveal-right tinted-shot" style="position:relative;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;background:#000;">
@@ -312,10 +310,8 @@
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">05 / Case studies</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">Recent projects.</h2>
         </div>
-        <p class="reveal" style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);max-width:28ch;text-align:right;margin:0;">[ awaiting final numbers<br>and client sign-off ]</p>
       </div>
       <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;">
         <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
@@ -326,8 +322,7 @@
             </div>
             <div style="padding:26px 24px;display:flex;flex-direction:column;gap:14px;flex:1;">
               <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:24px;line-height:1.05;">{{ c.name }}</p>
-              <p style="margin:0;color:color-mix(in srgb, var(--fg) 66%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ c.body }}</p>
-              <p style="margin:auto 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ c.stat }}</p>
+              <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ c.body }}</p>
             </div>
           </div>
         </sc-for>
@@ -339,9 +334,8 @@
   <section id="pilot" style="padding:88px 24px;border-bottom:1px solid var(--border);background:var(--surface);scroll-margin-top:72px;">
     <div data-reveal class="two-col" style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;">
       <div class="reveal-left">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 20px;">06 / The offer</p>
         <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(38px,6vw,104px);line-height:.9;letter-spacing:-.01em;margin:0;max-width:14ch;">Try one episode free.</h2>
-        <p style="margin:28px 0 0;max-width:50ch;color:color-mix(in srgb, var(--fg) 72%, transparent);line-height:1.85;font-size:16px;text-wrap:pretty;">Send us one episode or one chapter. We produce it end to end &mdash; voice, sound design, music, mastered &mdash; on a fixed turnaround. No commitment. If it isn&rsquo;t better than what you have, you&rsquo;ve lost nothing but a script.</p>
+        <p style="margin:28px 0 0;max-width:50ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:16px;text-wrap:pretty;">Send us one episode or one chapter. We produce it end to end &mdash; voice, sound design, music, mastered &mdash; on a fixed turnaround. No commitment. If it isn&rsquo;t better than what you have, you&rsquo;ve lost nothing but a script.</p>
         <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:8px;">
           <sc-for list="{{ pilotTags }}" as="t" hint-placeholder-count="3">
             <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;">{{ t }}</span>
@@ -373,7 +367,7 @@
           </select>
         </label>
         <button type="submit" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-fg);border:none;padding:18px 24px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;cursor:pointer;transition:filter .3s;" style-hover="filter:brightness(1.12)">
-          <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Claim the free pilot
+          Claim the free pilot
         </button>
         <p style="margin:0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);">Demo form &mdash; not wired to a backend yet</p>
       </form>
@@ -425,9 +419,19 @@
           </div>
         </div>
       </div>
-      <div style="margin-top:72px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
+      <div class="foot-map" style="margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
+        <div style="position:relative;height:300px;border:1px solid var(--border);background:var(--surface);overflow:hidden;">
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:14px;">Open the studio in Google Maps &rarr;</a>
+          <iframe src="https://www.google.com/maps?q=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045&amp;output=embed" title="Map: Gray Spark Audio, Baner, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg) brightness(.95) contrast(.9);"></iframe>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045" target="_blank" rel="noopener" class="hover-underline" style="color:var(--accent);">Get directions &rarr;</a>
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" class="hover-underline" style="color:var(--muted2);">View on Google Maps</a>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
         <span>&copy; 2026 Gray Spark Audio &mdash; Est. 2011 Pune</span>
-        <span style="color:var(--accent);">&#9679; All systems nominal</span>
+        <div class="foot-social" style="display:flex;gap:10px;"><a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on Instagram" title="Instagram" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@graysparkaudio" target="_blank" rel="noopener" aria-label="Gray Spark Audio on YouTube" title="YouTube" class="gs-social"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a><a href="https://www.linkedin.com/company/gray-spark-audio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on LinkedIn" title="LinkedIn" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06C21.6 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4Z"/></svg></a></div>
       </div>
     </div>
   </footer>
@@ -541,7 +545,7 @@ class Component extends DCLogic {
 
     return Object.assign({}, this.getData(), {
       abBars: this.bars(72, isB ? 7 : 23, { smooth: isB, min: 0.1 }),
-      abLabel: isB ? "\u25CF Gray Spark \u2014 finished master" : "\u25CF Raw AI output \u2014 straight from the model",
+      abLabel: isB ? "Gray Spark \u2014 finished master" : "Raw AI output \u2014 straight from the model",
       abGlyph: this.state.playing ? "\u275A\u275A" : "\u25B6",
       tabAStyle: tabBase + (isB ? off : on),
       tabBStyle: tabBase + (isB ? on : off),
@@ -629,7 +633,7 @@ class Component extends DCLogic {
     return {
       "Original (voltage yellow)": { "--bg": "#0a0a0a", "--fg": "#fafafa", "--surface": "#0d0d0d", "--surface2": "#242424", "--muted": "#8f8f8f", "--muted2": "#a6a6a6", "--border": "#333", "--accent": "oklch(0.9 0.19 100)", "--accent-fg": "#0a0a0a" },
       "Clay on ink": { "--bg": "#15272E", "--fg": "#F7F0E2", "--surface": "#122127", "--surface2": "#2b3d43", "--muted": "#8fa0a3", "--muted2": "#a8b6b8", "--border": "#2f424a", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" },
-      "Sage on ink": { "--bg": "#12191C", "--fg": "#F4ECE2", "--surface": "#0F1517", "--surface2": "#262F33", "--muted": "#8E9799", "--muted2": "#ABB2B3", "--border": "#2A3437", "--accent": "#f46530", "--accent-fg": "#140B06" },
+      "Sage on ink": { "--bg": "#000000", "--fg": "#F4ECE2", "--surface": "#0A0A0A", "--surface2": "#1A1A1A", "--muted": "#A8A8A8", "--muted2": "#D0D0D0", "--border": "#262626", "--accent": "#f46530", "--accent-fg": "#140B06" },
       "Clay on slate": { "--bg": "#2b3636", "--fg": "#F7F0E2", "--surface": "#26312f", "--surface2": "#3f4e4f", "--muted": "#9aa6a4", "--muted2": "#b3bdbb", "--border": "#3c4a48", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" }
     };
   }

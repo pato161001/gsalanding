@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
 <script id="gs-yt-api" src="https://www.youtube.com/iframe_api" async></script>
+<script>
+// If this page is shown somewhere that blocks embedded Google Maps, drop the map
+// frame so the "Open the studio in Google Maps" link underneath shows instead.
+document.addEventListener("securitypolicyviolation", function (e) {
+  if (/google\./.test(e.blockedURI || "")) document.querySelectorAll(".foot-map iframe").forEach(function (f) { f.remove(); });
+});
+</script>
 <script src="../vendor/support.js"></script>
 <link rel="stylesheet" href="../vendor/mobile.css">
 <script src="../vendor/mobile.js" defer></script>
@@ -24,7 +31,7 @@
   @keyframes gs-rise { from{transform:translateY(110%)} to{transform:none} }
   @keyframes gs-fade { from{opacity:0} to{opacity:1} }
   @keyframes gs-fadeup { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
-  body { margin:0; -webkit-font-smoothing:antialiased; background:#12191C; color:#F4ECE2; }
+  body { margin:0; -webkit-font-smoothing:antialiased; background:#000000; color:#F4ECE2; }
   ::selection { background: var(--accent, #f46530); color: var(--accent-fg, #140B06); }
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--accent, #f46530); }
@@ -44,6 +51,10 @@
   [data-stagger].is-in > *:nth-child(3){ animation-delay:160ms; }
   [data-stagger].is-in > *:nth-child(4){ animation-delay:240ms; }
   .hover-underline { position:relative; }
+  .nav-links a { transition: color .25s; }
+  .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
+  .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+  .nav-links a:hover { color: var(--fg); }
   .hover-underline::after { content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .5s cubic-bezier(.16,1,.3,1); }
   .hover-underline:hover::after { transform:scaleX(1); transform-origin:left; }
   .grain { position:fixed; inset:-50%; z-index:90; pointer-events:none; opacity:.10; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
@@ -59,9 +70,8 @@
 </style>
 </helmet>
 
-<div id="gs-root" style="--bg:#12191C;--fg:#F4ECE2;--surface:#0F1517;--surface2:#262F33;--muted:#8E9799;--muted2:#ABB2B3;--border:#2A3437;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
+<div id="gs-root" style="--bg:#000000;--fg:#F4ECE2;--surface:#0A0A0A;--surface2:#1A1A1A;--muted:#A8A8A8;--muted2:#D0D0D0;--border:#262626;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
 
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
     <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
@@ -82,9 +92,9 @@
   <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb, var(--bg) 72%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
       <a href="../index.html" aria-label="GraySpark Audio — home" style="display:flex;align-items:center;line-height:0;">
-        <img src="../assets/grayspark-logo.png" alt="GraySpark Audio" style="height:52px;width:auto;display:block;">
+        <img src="../assets/grayspark-audio-logo.png" alt="Gray Spark Audio" style="height:58px;width:auto;display:block;">
       </a>
-      <nav class="nav-links" style="display:flex;gap:26px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);">
+      <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline">AI Audio</a>
         <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
@@ -93,8 +103,7 @@
         <a href="../pr/index.html" class="hover-underline">PR</a>
         <a href="../contact/index.html" class="hover-underline" style="color:var(--accent);">Contact</a>
       </nav>
-      <a href="tel:+917775018077" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;" style-hover="filter:brightness(1.1)">
-        <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Call the studio
+      <a href="#top" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
@@ -111,14 +120,13 @@
 
     <div style="position:relative;z-index:5;max-width:1440px;margin:0 auto;">
       <div class="gs-fadein" style="display:flex;align-items:center;gap:12px;margin-bottom:32px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">
-        <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>
         <a href="../index.html">Home</a><span style="color:var(--muted);">/</span><span style="color:var(--fg);">Contact us</span>
       </div>
 
       <div class="two-col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;">
         <div>
           <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.9;font-size:clamp(44px,7.5vw,124px);margin:0;">Contact us.</h1>
-          <p class="gs-fadein" style="margin:32px 0 0;max-width:48ch;font-size:clamp(15px,1.4vw,18px);line-height:1.8;color:color-mix(in srgb, var(--fg) 78%, transparent);text-wrap:pretty;">Tell us what you&rsquo;re making and we&rsquo;ll come back with a room, a team and a timeline. If it&rsquo;s easier to talk, call &mdash; someone is usually on the floor.</p>
+          <p class="gs-fadein" style="margin:32px 0 0;max-width:48ch;font-size:clamp(15px,1.4vw,18px);line-height:1.8;color:color-mix(in srgb, var(--fg) 84%, transparent);text-wrap:pretty;">Tell us what you&rsquo;re making and we&rsquo;ll come back with a room, a team and a timeline. If it&rsquo;s easier to talk, call &mdash; someone is usually on the floor.</p>
 
           <div class="gs-fadein" style="margin-top:44px;display:flex;flex-direction:column;gap:28px;">
             <div>
@@ -157,7 +165,7 @@
             <textarea rows="4" placeholder="Reference tracks, timeline, budget range&hellip;" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-family:var(--body);font-size:15px;color:var(--fg);outline:none;resize:vertical;transition:border-color .3s;" style-focus="border-color:var(--accent)"></textarea>
           </label>
           <button type="submit" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-fg);border:none;padding:18px 24px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;cursor:pointer;transition:filter .3s;" style-hover="filter:brightness(1.12)">
-            <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Send enquiry
+            Send enquiry
           </button>
           <p style="margin:0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);">Demo form &mdash; not wired to a backend yet</p>
         </form>
@@ -190,10 +198,9 @@
       <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1px;padding:1px;">
         <sc-for list="{{ desks }}" as="d" hint-placeholder-count="4">
           <a href="{{ d.href }}" class="hover-lift" style="background:var(--bg);outline:1px solid var(--border);padding:32px 28px;display:flex;flex-direction:column;gap:14px;min-height:240px;">
-            <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">{{ d.num }}</span>
             <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:22px;line-height:1.05;">{{ d.name }}</p>
             <div style="height:1px;width:40px;background:var(--accent);"></div>
-            <p style="margin:0;color:color-mix(in srgb, var(--fg) 66%, transparent);line-height:1.7;font-size:14px;text-wrap:pretty;">{{ d.body }}</p>
+            <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.7;font-size:14px;text-wrap:pretty;">{{ d.body }}</p>
             <span style="margin:auto 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">{{ d.cta }} &rarr;</span>
           </a>
         </sc-for>
@@ -260,9 +267,19 @@
           </div>
         </div>
       </div>
-      <div style="margin-top:72px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
+      <div class="foot-map" style="margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
+        <div style="position:relative;height:300px;border:1px solid var(--border);background:var(--surface);overflow:hidden;">
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:14px;">Open the studio in Google Maps &rarr;</a>
+          <iframe src="https://www.google.com/maps?q=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045&amp;output=embed" title="Map: Gray Spark Audio, Baner, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg) brightness(.95) contrast(.9);"></iframe>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045" target="_blank" rel="noopener" class="hover-underline" style="color:var(--accent);">Get directions &rarr;</a>
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" class="hover-underline" style="color:var(--muted2);">View on Google Maps</a>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
         <span>&copy; 2026 Gray Spark Audio &mdash; Est. 2011 Pune</span>
-        <span style="color:var(--accent);">&#9679; All systems nominal</span>
+        <div class="foot-social" style="display:flex;gap:10px;"><a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on Instagram" title="Instagram" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@graysparkaudio" target="_blank" rel="noopener" aria-label="Gray Spark Audio on YouTube" title="YouTube" class="gs-social"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a><a href="https://www.linkedin.com/company/gray-spark-audio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on LinkedIn" title="LinkedIn" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06C21.6 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4Z"/></svg></a></div>
       </div>
     </div>
   </footer>
@@ -386,7 +403,7 @@ class Component extends DCLogic {
     return {
       "Original (voltage yellow)": { "--bg": "#0a0a0a", "--fg": "#fafafa", "--surface": "#0d0d0d", "--surface2": "#242424", "--muted": "#8f8f8f", "--muted2": "#a6a6a6", "--border": "#333", "--accent": "oklch(0.9 0.19 100)", "--accent-fg": "#0a0a0a" },
       "Clay on ink": { "--bg": "#15272E", "--fg": "#F7F0E2", "--surface": "#122127", "--surface2": "#2b3d43", "--muted": "#8fa0a3", "--muted2": "#a8b6b8", "--border": "#2f424a", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" },
-      "Sage on ink": { "--bg": "#12191C", "--fg": "#F4ECE2", "--surface": "#0F1517", "--surface2": "#262F33", "--muted": "#8E9799", "--muted2": "#ABB2B3", "--border": "#2A3437", "--accent": "#f46530", "--accent-fg": "#140B06" },
+      "Sage on ink": { "--bg": "#000000", "--fg": "#F4ECE2", "--surface": "#0A0A0A", "--surface2": "#1A1A1A", "--muted": "#A8A8A8", "--muted2": "#D0D0D0", "--border": "#262626", "--accent": "#f46530", "--accent-fg": "#140B06" },
       "Clay on slate": { "--bg": "#2b3636", "--fg": "#F7F0E2", "--surface": "#26312f", "--surface2": "#3f4e4f", "--muted": "#9aa6a4", "--muted2": "#b3bdbb", "--border": "#3c4a48", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" }
     };
   }

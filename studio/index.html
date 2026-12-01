@@ -8,6 +8,13 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
 <script id="gs-yt-api" src="https://www.youtube.com/iframe_api" async></script>
+<script>
+// If this page is shown somewhere that blocks embedded Google Maps, drop the map
+// frame so the "Open the studio in Google Maps" link underneath shows instead.
+document.addEventListener("securitypolicyviolation", function (e) {
+  if (/google\./.test(e.blockedURI || "")) document.querySelectorAll(".foot-map iframe").forEach(function (f) { f.remove(); });
+});
+</script>
 <script src="../vendor/support.js"></script>
 <link rel="stylesheet" href="../vendor/mobile.css">
 <script src="../vendor/mobile.js" defer></script>
@@ -27,7 +34,7 @@
   @keyframes gs-fade { from{opacity:0} to{opacity:1} }
   @keyframes gs-fadeup { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
   @keyframes gs-marquee { to { transform: translateX(-50%); } }
-  body { margin:0; -webkit-font-smoothing:antialiased; background:#12191C; color:#F4ECE2; }
+  body { margin:0; -webkit-font-smoothing:antialiased; background:#000000; color:#F4ECE2; }
   ::selection { background: var(--accent, #f46530); color: var(--accent-fg, #140B06); }
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--accent, #f46530); }
@@ -50,6 +57,11 @@
   [data-stagger].is-in > *:nth-child(4){ animation-delay:240ms; }
   [data-stagger].is-in > *:nth-child(5){ animation-delay:320ms; }
   .hover-underline { position:relative; }
+  .nav-links a { transition: color .25s; }
+  .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
+  .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+  .work-badge:empty { display:none; }
+  .nav-links a:hover { color: var(--fg); }
   .hover-underline::after { content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .5s cubic-bezier(.16,1,.3,1); }
   .hover-underline:hover::after { transform:scaleX(1); transform-origin:left; }
   .yellow-tint { position:relative; isolation:isolate; }
@@ -94,9 +106,8 @@
 </script>
 </helmet>
 
-<div id="gs-root" style="--bg:#12191C;--fg:#F4ECE2;--surface:#0F1517;--surface2:#262F33;--muted:#8E9799;--muted2:#ABB2B3;--border:#2A3437;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
+<div id="gs-root" style="--bg:#000000;--fg:#F4ECE2;--surface:#0A0A0A;--surface2:#1A1A1A;--muted:#A8A8A8;--muted2:#D0D0D0;--border:#262626;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
 
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
     <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
@@ -117,9 +128,9 @@
   <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb, var(--bg) 72%, transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
       <a href="../index.html" aria-label="GraySpark Audio — home" style="display:flex;align-items:center;line-height:0;">
-        <img src="../assets/grayspark-logo.png" alt="GraySpark Audio" style="height:52px;width:auto;display:block;">
+        <img src="../assets/grayspark-audio-logo.png" alt="Gray Spark Audio" style="height:58px;width:auto;display:block;">
       </a>
-      <nav class="nav-links" style="display:flex;gap:26px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);">
+      <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline" style="color:var(--accent);">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline">AI Audio</a>
         <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
@@ -128,8 +139,7 @@
         <a href="../pr/index.html" class="hover-underline">PR</a>
         <a href="../contact/index.html" class="hover-underline">Contact</a>
       </nav>
-      <a href="#book" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;" style-hover="filter:brightness(1.1)">
-        <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Book now
+      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
@@ -147,10 +157,8 @@
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
 
     <div class="gs-fadein" style="position:absolute;top:96px;left:24px;z-index:10;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">
-      <span class="gs-rec-dot" style="width:10px;height:10px;border-radius:50%;background:var(--accent);"></span>
       <a href="../index.html">Home</a><span style="color:rgba(255,255,255,.45);">/</span><span style="color:#fff;">Services &mdash; Studio</span>
     </div>
-    <div class="gs-fadein hide-mobile" style="position:absolute;top:96px;right:24px;z-index:10;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:#fff;text-align:right;background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">Recording &middot; Mix &middot; Master<br><span style="color:var(--accent);">Dolby Atmos 7.1.4</span></div>
 
     <div class="hero-body" style="position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 24px 28px;max-width:1440px;margin:0 auto;">
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">
@@ -158,7 +166,7 @@
         <span class="rise"><span><span class="glow-accent" style="color:var(--accent);font-style:italic;">finished</span> work.</span></span>
       </h1>
       <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;">
-        <p class="gs-fadein" style="max-width:52ch;font-size:clamp(16px,1.4vw,20px);line-height:1.7;color:rgba(255,255,255,.78);margin:0;text-wrap:pretty;">Recording, music production, mixing, mastering and sound design &mdash; the people, spaces and expertise to take your project from idea to finished work.</p>
+        <p class="gs-fadein" style="max-width:52ch;font-size:clamp(16px,1.4vw,20px);line-height:1.7;color:rgba(255,255,255,.86);margin:0;text-wrap:pretty;">Recording, music production, mixing, mastering and sound design &mdash; the people, spaces and expertise to take your project from idea to finished work.</p>
         <div class="gs-fadein" style="display:flex;flex-wrap:wrap;gap:8px;max-width:46ch;justify-content:flex-end;">
           <sc-for list="{{ heroTags }}" as="t" hint-placeholder-count="4">
             <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:#fff;border:1px solid rgba(255,255,255,.55);padding:8px 12px;">{{ t }}</span>
@@ -173,15 +181,13 @@
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">01 / What we do</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Our studio services.</h2>
         </div>
       </div>
 
       <div data-reveal style="border-top:1px solid var(--border);">
         <sc-for list="{{ blocks }}" as="b">
-          <div id="{{ b.id }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:44px 16px;scroll-margin-top:96px;">
-            <span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);padding-top:10px;">{{ b.num }}</span>
+          <div id="{{ b.id }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:44px 16px;scroll-margin-top:96px;">
             <div class="two-col" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;">
               <div style="min-width:0;">
                 <p style="font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,50px);line-height:1;letter-spacing:-.01em;margin:0;">{{ b.name }}</p>
@@ -190,13 +196,12 @@
                     <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);padding:8px 12px;">{{ t }}</span>
                   </sc-for>
                 </div>
-                <p style="margin:20px 0 0;color:color-mix(in srgb, var(--fg) 68%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">{{ b.body }}</p>
+                <p style="margin:20px 0 0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">{{ b.body }}</p>
               </div>
               <div class="tinted-shot" style="position:relative;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;background:#000;">
                 <sc-if value="{{ b.img }}" hint-placeholder-val="{{ false }}">
                   <img loading="lazy" decoding="async" data-src="{{ b.img }}" alt="{{ b.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                 </sc-if>
-                <span style="position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.28em;color:var(--accent);background:color-mix(in srgb, var(--bg) 78%, transparent);padding:5px 9px;pointer-events:none;">&#9679; {{ b.num }}</span>
               </div>
             </div>
           </div>
@@ -210,7 +215,6 @@
     <div style="max-width:1440px;margin:0 auto;padding:0 24px;">
       <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">02 / Portfolio</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Our work by category.</h2>
         </div>
         <p class="reveal" style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">choose a category &rarr;</p>
@@ -237,11 +241,10 @@
               <p style="font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05;margin:0;">{{ w.title }}</p>
               <p style="margin:8px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);">{{ w.tag }}</p>
             </div>
-            <span style="position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);background:color-mix(in srgb, var(--bg) 78%, transparent);padding:5px 9px;pointer-events:none;">{{ w.badge }}</span>
+            <span class="work-badge" style="position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);background:color-mix(in srgb, var(--bg) 78%, transparent);padding:5px 9px;pointer-events:none;">{{ w.badge }}</span>
           </div>
         </sc-for>
       </div>
-      <p style="margin:28px 0 0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.28em;color:var(--muted);">{{ workNote }}</p>
     </div>
   </section>
 
@@ -249,19 +252,14 @@
   <section id="packages" style="padding:96px 24px;border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal style="margin-bottom:48px;">
-        <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">03 / Book a package</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:22ch;">Get started.</h2>
       </div>
       <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1px;padding:1px;">
         <sc-for list="{{ packages }}" as="p" hint-placeholder-count="5">
           <div class="hover-lift" style="background:var(--bg);outline:1px solid var(--border);padding:32px 28px;display:flex;flex-direction:column;gap:18px;min-height:300px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">{{ p.num }}</span>
-              <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>
-            </div>
             <p style="font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1.05;margin:0;">{{ p.name }}</p>
             <div style="height:1px;width:48px;background:var(--accent);"></div>
-            <p style="margin:0;color:color-mix(in srgb, var(--fg) 66%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ p.body }}</p>
+            <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ p.body }}</p>
             <a href="#book" style="margin:auto 0 0;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 18px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;align-self:flex-start;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Enquire &rarr;</a>
           </div>
         </sc-for>
@@ -273,9 +271,8 @@
   <section id="book" style="padding:96px 24px;border-bottom:1px solid var(--border);background:var(--surface);scroll-margin-top:72px;">
     <div data-reveal class="two-col" style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;">
       <div class="reveal-left">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 20px;">04 / Book now</p>
         <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,104px);line-height:.9;letter-spacing:-.01em;margin:0;max-width:14ch;">Tell us about your project.</h2>
-        <p style="margin:28px 0 0;max-width:48ch;color:color-mix(in srgb, var(--fg) 70%, transparent);line-height:1.8;font-size:15px;text-wrap:pretty;">Send us the shape of the project and we&rsquo;ll come back with a room, a team and a timeline. If it&rsquo;s easier to just talk, call the studio &mdash; someone is usually on the floor.</p>
+        <p style="margin:28px 0 0;max-width:48ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;text-wrap:pretty;">Send us the shape of the project and we&rsquo;ll come back with a room, a team and a timeline. If it&rsquo;s easier to just talk, call the studio &mdash; someone is usually on the floor.</p>
         <div style="margin-top:36px;display:flex;flex-direction:column;gap:12px;">
           <a href="tel:+917775018077" class="hover-underline" style="align-self:flex-start;font-family:var(--display);font-size:clamp(22px,2.4vw,32px);text-transform:uppercase;">+91 77750 18077</a>
           <a href="mailto:nikitab@gray-spark.com" class="hover-underline" style="align-self:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted2);">nikitab@gray-spark.com</a>
@@ -302,7 +299,7 @@
           <textarea rows="3" placeholder="Reference tracks, timeline, budget range&hellip;" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-family:var(--body);font-size:15px;color:var(--fg);outline:none;resize:vertical;transition:border-color .3s;" style-focus="border-color:var(--accent)"></textarea>
         </label>
         <button type="submit" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-fg);border:none;padding:18px 24px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;cursor:pointer;transition:filter .3s;" style-hover="filter:brightness(1.12)">
-          <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Send enquiry
+          Send enquiry
         </button>
         <p style="margin:0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);">Demo form &mdash; not wired to a backend yet</p>
       </form>
@@ -340,9 +337,19 @@
           </div>
         </div>
       </div>
-      <div style="margin-top:72px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
+      <div class="foot-map" style="margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
+        <div style="position:relative;height:300px;border:1px solid var(--border);background:var(--surface);overflow:hidden;">
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:14px;">Open the studio in Google Maps &rarr;</a>
+          <iframe src="https://www.google.com/maps?q=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045&amp;output=embed" title="Map: Gray Spark Audio, Baner, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg) brightness(.95) contrast(.9);"></iframe>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045" target="_blank" rel="noopener" class="hover-underline" style="color:var(--accent);">Get directions &rarr;</a>
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" class="hover-underline" style="color:var(--muted2);">View on Google Maps</a>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
         <span>&copy; 2026 Gray Spark Audio &mdash; Est. 2011 Pune</span>
-        <span style="color:var(--accent);">&#9679; All systems nominal</span>
+        <div class="foot-social" style="display:flex;gap:10px;"><a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on Instagram" title="Instagram" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@graysparkaudio" target="_blank" rel="noopener" aria-label="Gray Spark Audio on YouTube" title="YouTube" class="gs-social"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a><a href="https://www.linkedin.com/company/gray-spark-audio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on LinkedIn" title="LinkedIn" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06C21.6 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4Z"/></svg></a></div>
       </div>
     </div>
   </footer>
@@ -364,13 +371,13 @@ class Component extends DCLogic {
 
   getWork() {
     return [
-      { title: "Easy Wanderlings", tag: "Rec \u00b7 Mix \u00b7 Master", styles: ["indie"], yt: "-3V4OpteifI" },
+      { title: "Easy Wanderlings", tag: "Recording \u00b7 Mix \u00b7 Master", styles: ["indie"], yt: "-3V4OpteifI" },
       { title: "Fursat \u2014 Pawandeep Rajan", tag: "Mix \u00b7 Master", styles: ["indie", "hindie"], yt: "H62wQEns5DU" },
       { title: "Hindi Medium \u2014 Fakiri", tag: "Recording \u00b7 Post", styles: ["hindie"], yt: "E8eQFhBiIiE" },
       { title: "Sacred Games", tag: "Recording \u00b7 Netflix", styles: ["film", "sound-design"], yt: "gSyY8Aav2e0" },
       { title: "Ajeeb Daastaans", tag: "Recording \u00b7 Netflix", styles: ["film"], yt: "eRbgl2gJQYg" },
       { title: "Tango Malhar", tag: "Film sound \u00b7 Music", styles: ["film"], yt: "YQ_Aq46VEE4" },
-      { title: "Clash of Clans", tag: "Rec \u00b7 Production \u00b7 Mix", styles: ["ads", "sound-design"], yt: "FIPBJuogkr0" },
+      { title: "Clash of Clans", tag: "Recording \u00b7 Production \u00b7 Mix", styles: ["ads", "sound-design"], yt: "FIPBJuogkr0" },
       { title: "Britannia", tag: "Sound design", styles: ["ads", "sound-design"], yt: "RYo6ppCmFu4" },
       { title: "ICC Champions Trophy", tag: "Ad music \u00b7 Sound design", styles: ["ads"], slot: "gs-st-icc", slotHint: "Drop an ICC still" },
       { title: "KIA", tag: "Ad music \u00b7 Sound design", styles: ["ads"], slot: "gs-st-kia", slotHint: "Drop a KIA still" },
@@ -451,7 +458,7 @@ class Component extends DCLogic {
       noVideo: !w.yt,
       img: w.yt ? yt(w.yt) : "",
       cursor: w.yt ? "pointer" : "default",
-      badge: w.yt ? "\u25B6 " + pad(i + 1) : "\u25CF " + pad(i + 1),
+      badge: w.yt ? "\u25B6 Watch" : "",
       slot: w.slot || "",
       slotHint: w.slotHint || "Drop an image"
     }));
@@ -595,7 +602,7 @@ class Component extends DCLogic {
     return {
       "Original (voltage yellow)": { "--bg": "#0a0a0a", "--fg": "#fafafa", "--surface": "#0d0d0d", "--surface2": "#242424", "--muted": "#8f8f8f", "--muted2": "#a6a6a6", "--border": "#333", "--accent": "oklch(0.9 0.19 100)", "--accent-fg": "#0a0a0a" },
       "Clay on ink": { "--bg": "#15272E", "--fg": "#F7F0E2", "--surface": "#122127", "--surface2": "#2b3d43", "--muted": "#8fa0a3", "--muted2": "#a8b6b8", "--border": "#2f424a", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" },
-      "Sage on ink": { "--bg": "#12191C", "--fg": "#F4ECE2", "--surface": "#0F1517", "--surface2": "#262F33", "--muted": "#8E9799", "--muted2": "#ABB2B3", "--border": "#2A3437", "--accent": "#f46530", "--accent-fg": "#140B06" },
+      "Sage on ink": { "--bg": "#000000", "--fg": "#F4ECE2", "--surface": "#0A0A0A", "--surface2": "#1A1A1A", "--muted": "#A8A8A8", "--muted2": "#D0D0D0", "--border": "#262626", "--accent": "#f46530", "--accent-fg": "#140B06" },
       "Clay on slate": { "--bg": "#2b3636", "--fg": "#F7F0E2", "--surface": "#26312f", "--surface2": "#3f4e4f", "--muted": "#9aa6a4", "--muted2": "#b3bdbb", "--border": "#3c4a48", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" }
     };
   }

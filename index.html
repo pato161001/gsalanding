@@ -11,9 +11,17 @@
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
 <script id="gs-yt-api" src="https://www.youtube.com/iframe_api" async></script>
+<script>
+// If this page is shown somewhere that blocks embedded Google Maps, drop the map
+// frame so the "Open the studio in Google Maps" link underneath shows instead.
+document.addEventListener("securitypolicyviolation", function (e) {
+  if (/google\./.test(e.blockedURI || "")) document.querySelectorAll(".foot-map iframe").forEach(function (f) { f.remove(); });
+});
+</script>
 <script src="vendor/support.js"></script>
 <link rel="stylesheet" href="vendor/mobile.css">
 <script src="vendor/mobile.js" defer></script>
+<script src="vendor/google-rating.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -32,7 +40,7 @@
   @keyframes gs-load { 0%{transform:translateX(-100%) scaleX(.4)} 50%{transform:translateX(0) scaleX(.6)} 100%{transform:translateX(100%) scaleX(.4)} }
   @keyframes gs-fadeup { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
 
-  body { margin:0; -webkit-font-smoothing:antialiased; background:#12191C; color:#F4ECE2; }
+  body { margin:0; -webkit-font-smoothing:antialiased; background:#000000; color:#F4ECE2; }
   ::selection { background: var(--accent, #f46530); color: var(--accent-fg, #140B06); }
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--accent, #f46530); }
@@ -65,6 +73,17 @@
   .stat-grid[data-stagger] > * { opacity:1; }
 
   .hover-underline { position:relative; }
+  .nav-links a { transition: color .25s; }
+  .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
+  .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
+  /* sound buttons: speaker icon, crossed out while muted */
+  .gs-sound { width:56px; height:56px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.55); color:#fff; cursor:pointer; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:background .25s, border-color .25s, color .25s, transform .25s; }
+  .gs-sound:hover { background:var(--accent); border-color:var(--accent); color:var(--accent-fg); transform:scale(1.06); }
+  .gs-sound .ico-on { display:none; }
+  .gs-sound[data-sound-on] .ico-on { display:block; }
+  .gs-sound[data-sound-on] .ico-off { display:none; }
+  .gs-sound:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .nav-links a:hover { color: var(--fg); }
   .hover-underline::after { content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .5s cubic-bezier(.16,1,.3,1); }
   .hover-underline:hover::after { transform:scaleX(1); transform-origin:left; }
 
@@ -111,6 +130,9 @@
   }
 </style>
 <script>
+document.addEventListener("error", function(e){ var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-avatar")) t.style.display = "none"; }, true);
+</script>
+<script>
 (function(){
   function promote(){
     document.querySelectorAll("img[data-src]").forEach(function(i){
@@ -125,9 +147,8 @@
 </script>
 </helmet>
 
-<div id="gs-root" style="--bg:#12191C;--fg:#F4ECE2;--surface:#0F1517;--surface2:#262F33;--muted:#8E9799;--muted2:#ABB2B3;--border:#2A3437;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
+<div id="gs-root" style="--bg:#000000;--fg:#F4ECE2;--surface:#0A0A0A;--surface2:#1A1A1A;--muted:#A8A8A8;--muted2:#D0D0D0;--border:#262626;--accent:#f46530;--accent-fg:#140B06;--display:'Anton',sans-serif;--body:'Archivo',ui-sans-serif,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--script:'Caveat',cursive; background:var(--bg); color:var(--fg); font-family:var(--body); min-height:100vh; overflow-x:clip; position:relative;">
 
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
     <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
@@ -146,12 +167,6 @@
 
   <!-- LOADER -->
   <div id="gs-loader" style="position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#0a0a0a;transition:opacity .7s ease;">
-    <div class="grain" aria-hidden="true"></div>
-    <div style="position:absolute;top:24px;left:24px;display:flex;align-items:center;gap:12px;">
-      <span class="gs-rec-dot" style="width:10px;height:10px;border-radius:50%;background:var(--accent);"></span>
-      <span style="font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);">● REC — Loading reel</span>
-    </div>
-    <div style="position:absolute;top:24px;right:24px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);text-align:right;">Take 001<br><span style="color:var(--accent);">48kHz · 24bit</span></div>
     <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;">
       <p style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.9;font-size:clamp(56px,10vw,140px);margin:0;">GraySpark<span class="glow-accent" style="color:var(--accent);">.</span></p>
       <div style="margin-top:40px;width:240px;height:2px;background:rgba(255,255,255,.1);overflow:hidden;">
@@ -165,9 +180,9 @@
   <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
       <a href="#top" aria-label="GraySpark Audio — home" style="display:flex;align-items:center;line-height:0;">
-        <img src="assets/grayspark-logo.png" alt="GraySpark Audio" style="height:52px;width:auto;display:block;">
+        <img src="assets/grayspark-audio-logo.png" alt="Gray Spark Audio" style="height:58px;width:auto;display:block;">
       </a>
-      <nav class="nav-links" style="display:flex;gap:26px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);">
+      <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="studio/index.html" class="hover-underline">Studio</a>
         <a href="ai-audio/index.html" class="hover-underline">AI Audio</a>
         <a href="voice-over/index.html" class="hover-underline">Voice Over</a>
@@ -176,8 +191,7 @@
         <a href="pr/index.html" class="hover-underline">PR</a>
         <a href="contact/index.html" class="hover-underline">Contact</a>
       </nav>
-      <a href="contact/index.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;" style-hover="filter:brightness(1.1)">
-        <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>{{ ctaLabel }}
+      <a href="contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
@@ -194,11 +208,6 @@
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
 
-    <div class="gs-fadein" style="position:absolute;top:96px;left:24px;z-index:10;display:flex;align-items:center;gap:12px;">
-      <span class="gs-rec-dot" style="width:10px;height:10px;border-radius:50%;background:var(--accent);"></span>
-      <span style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">● REC — Baner, Pune — Est. 2011</span>
-    </div>
-    <div class="gs-fadein hide-mobile" style="position:absolute;top:96px;right:24px;z-index:10;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:#fff;text-align:right;background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">6 studios · 5000 sq. ft.<br><span style="color:var(--accent);">Dolby Atmos 7.1.4</span></div>
 
     <div class="hero-body" style="position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 24px 28px;max-width:1440px;margin:0 auto;">
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">
@@ -230,7 +239,7 @@
 
   <!-- ABOUT + STATS -->
   <section id="about" style="position:relative;padding:96px 24px;border-bottom:1px solid var(--border);overflow:hidden;">
-    <div class="yellow-tint vignette scanlines" style="position:absolute;inset:0;">
+    <div class="yellow-tint vignette" style="position:absolute;inset:0;">
       <img loading="lazy" decoding="async" src="assets/story-console.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(.55) contrast(1.1) brightness(.55) sepia(.35);">
     </div>
     <div style="position:absolute;inset:0;background:rgba(10,10,10,.6);"></div>
@@ -239,8 +248,8 @@
       <div class="reveal-right" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
         <h2 style="font-size:clamp(24px,3.2vw,44px);line-height:1.2;letter-spacing:-.01em;max-width:34ch;font-weight:600;margin:0;text-wrap:pretty;">We’re Gray Spark Audio, a recording studio in Pune specializing in the <span class="glow-red" style="color:var(--accent);">Art of Sound.</span></h2>
         <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;max-width:88ch;text-align:left;">
-          <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.8;font-size:15px;text-wrap:pretty;">Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai. Our team of acclaimed engineers works across ads, films, scores, jingles, voice-overs, indie music, and more.</p>
-          <p style="margin:0;color:rgba(255,255,255,.72);line-height:1.8;font-size:15px;text-wrap:pretty;">Home to six state-of-the-art studios — six dedicated studio spaces. We serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions — delivering convenience and quality under one roof.</p>
+          <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai. Our team of acclaimed engineers works across ads, films, scores, jingles, voice-overs, indie music, and more.</p>
+          <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Home to six state-of-the-art studios — six dedicated studio spaces. We serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions — delivering convenience and quality under one roof.</p>
         </div>
         <figure style="margin:40px 0 0;position:relative;width:100%;max-width:1100px;text-align:center;">
           <div class="tinted-shot" style="position:relative;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000;">
@@ -266,15 +275,12 @@
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">02 / Our services</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Our services.</h2>
         </div>
-        <p class="reveal" style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">view all services →</p>
       </div>
       <div data-reveal="" style="border-top:1px solid var(--border);">
         <sc-for list="{{ services }}" as="s">
-          <a href="{{ s.href }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:36px 16px;">
-            <span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);padding-top:8px;">{{ s.num }}</span>
+          <a href="{{ s.href }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:36px 16px;">
             <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:start;">
               <div style="min-width:0;">
                 <p class="svc-name" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,48px);line-height:1;letter-spacing:-.01em;margin:0;">{{ s.name }}</p>
@@ -283,7 +289,7 @@
                     <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);background:transparent;padding:8px 12px;">{{ t }}</span>
                   </sc-for>
                 </div>
-                <p style="margin:18px 0 0;max-width:70ch;color:rgba(255,255,255,.66);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ s.body }}</p>
+                <p style="margin:18px 0 0;max-width:70ch;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ s.body }}</p>
               </div>
               <sc-if value="{{ s.img }}" hint-placeholder-val="{{ false }}">
                 <div class="hide-mobile svc-thumb" style="position:relative;overflow:hidden;border:1px solid var(--border);aspect-ratio:1/1;width:200px;background:#000;margin-right:64px;">
@@ -316,38 +322,29 @@
           <div style="width:100%;height:100%;"></div>
         </div>
       </div>
-      <div class="yellow-tint scanlines vignette" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;"></div>
+      <div class="yellow-tint vignette" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;"></div>
       <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,.1) 30%, rgba(10,10,10,.2) 60%, rgba(10,10,10,.92) 100%);"></div>
-      <div class="reel-tl" style="position:absolute;top:24px;left:24px;z-index:20;display:flex;align-items:center;gap:12px;">
-        <span class="gs-rec-dot" style="width:10px;height:10px;border-radius:50%;background:var(--accent);"></span>
-        <span style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">● Portfolio</span>
-      </div>
-      <div class="reel-tr" style="position:absolute;top:24px;right:24px;z-index:20;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.7);text-align:right;">Project <span data-counter="">01</span> / 07</div>
       <div class="hide-mobile" style="position:absolute;top:96px;left:24px;z-index:20;">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 8px;">03 / Portfolio</p>
+        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 8px;">Portfolio</p>
         <p style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">scroll to see more ↓</p>
       </div>
-      <button class="reel-sound" type="button" data-sec="portfolio" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="position:absolute;top:80px;right:24px;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(10,10,10,.55);border:1px solid var(--accent);color:var(--accent);padding:10px 18px;cursor:pointer;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;backdrop-filter:blur(4px);transition:background .3s ease,color .3s ease;" style-hover="background:var(--accent);color:var(--accent-fg);">● <span data-soundlabel="">unmute</span></button>
+      <button class="gs-sound reel-sound" type="button" data-sec="portfolio" onClick="{{ toggleSound }}" aria-label="Unmute" title="Unmute" style="position:absolute;top:84px;right:24px;z-index:30;"><svg class="ico-off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="ico-on" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
       <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:70%;z-index:15;pointer-events:none;background:linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.35) 55%, transparent);"></div>
       <div class="reel-body" style="position:absolute;left:0;right:0;bottom:0;z-index:20;padding:0 24px 64px;max-width:1440px;margin:0 auto;">
-        <div class="reel-grid" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:flex-end;">
-          <div data-numeral="" class="hide-mobile" style="font-family:var(--mono);font-size:13px;letter-spacing:.3em;line-height:1;color:var(--accent);margin:0 0 10px;writing-mode:vertical-rl;transform:rotate(180deg);">01</div>
+        <div class="reel-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:flex-end;">
           <div data-caps="" style="position:relative;min-height:clamp(170px,16vw,230px);">
             <sc-for list="{{ portfolio }}" as="c" hint-placeholder-count="7">
               <div data-cap="" style="position:absolute;left:0;right:0;bottom:0;opacity:0;transition:all .7s ease;display:flex;flex-direction:column;gap:14px;">
-                <div style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;row-gap:4px;">
-                  <h3 style="margin:0;font-family:var(--display);text-transform:uppercase;font-weight:400;line-height:.9;letter-spacing:.005em;font-size:clamp(40px,5.2vw,80px);color:var(--fg);text-shadow:0 4px 32px rgba(0,0,0,.5);">{{ c.client }}</h3>
-                  <span style="font-family:var(--script);font-size:clamp(26px,2.4vw,38px);line-height:1;color:var(--accent);transform:rotate(-4deg) translateY(-.15em);display:inline-block;">{{ c.project }}</span>
-                </div>
+                <h3 style="margin:0;font-family:var(--display);text-transform:uppercase;font-weight:400;line-height:.92;letter-spacing:.005em;font-size:clamp(40px,5.2vw,80px);color:var(--fg);text-shadow:0 4px 32px rgba(0,0,0,.5);">{{ c.headline }}</h3>
                 <div style="display:flex;align-items:flex-start;gap:16px;max-width:56ch;">
                   <span style="flex:none;margin-top:.7em;width:24px;height:1px;background:rgba(255,255,255,.45);"></span>
-                  <p style="margin:0;color:rgba(255,255,255,.82);line-height:1.6;font-size:clamp(15px,1.15vw,17px);text-wrap:pretty;">{{ c.body }}</p>
+                  <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.6;font-size:clamp(15px,1.15vw,17px);text-wrap:pretty;">{{ c.body }}</p>
                 </div>
               </div>
             </sc-for>
           </div>
         </div>
-        <div style="margin-top:36px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.6);">
+        <div style="margin-top:36px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.86);">
           <sc-for list="{{ portfolio }}" as="c" hint-placeholder-count="7">
             <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;">
               <span data-railnum="" style="color:rgba(255,255,255,.4);">{{ c.railnum }}</span>
@@ -363,19 +360,14 @@
   <section id="why" style="padding:96px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="" style="margin-bottom:56px;">
-        <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">04 / Why Gray Spark</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:20ch;">Why Gray Spark.</h2>
       </div>
       <div data-reveal="" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1px;padding:1px;">
         <sc-for list="{{ usps }}" as="u">
           <div class="hover-lift" style="background:var(--bg);outline:1px solid var(--border);padding:40px 32px;display:flex;flex-direction:column;gap:20px;min-height:340px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);">{{ u.num }}</span>
-              <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>
-            </div>
             <p style="font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,2.6vw,38px);line-height:1.02;letter-spacing:-.01em;margin:0;">{{ u.title }}</p>
             <div style="height:1px;width:56px;background:var(--accent);"></div>
-            <p style="margin:0 0 8px;flex:1;color:rgba(255,255,255,.68);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ u.body }}</p>
+            <p style="margin:0 0 8px;flex:1;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ u.body }}</p>
             <sc-if value="{{ u.img }}" hint-placeholder-val="{{ false }}">
               <div class="tinted-shot" style="position:relative;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000;">
                 <img loading="lazy" decoding="async" data-src="{{ u.img }}" alt="{{ u.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
@@ -392,7 +384,6 @@
     <div data-reveal="" style="padding:96px 24px 0;max-width:1440px;margin:0 auto;">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;">
         <div>
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 16px;">05 / Voices from the room</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,7.4vw,124px);line-height:.88;letter-spacing:-.01em;max-width:15ch;margin:0;">What our clients say.</h2>
         </div>
       </div>
@@ -401,16 +392,16 @@
       <div class="g-box" style="margin-top:48px;border:1px solid var(--border);background:var(--surface);padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:32px;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
           <div>
-            <p style="font-family:var(--display);font-size:clamp(44px,5vw,72px);line-height:1;margin:0;color:var(--accent);">{{ googleScore }}</p>
-            <p style="margin:6px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">out of 5.0</p>
+            <p data-g-score="" style="font-family:var(--display);font-size:clamp(44px,5vw,72px);line-height:1;margin:0;color:var(--accent);">{{ googleScore }}</p>
+            <p style="margin:6px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">out of 5 &middot; Google Maps</p>
           </div>
           <div style="height:56px;width:1px;background:var(--border);"></div>
           <div>
             <div style="display:flex;align-items:center;gap:10px;"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true" style="flex:none;display:block;"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg><p style="margin:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.28em;color:var(--muted2);">Google reviews</p><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--fg);"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;display:block;"><circle cx="12" cy="12" r="11" fill="#1A73E8"></circle><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Verified</span></div>
-            <p style="margin:8px 0 0;font-size:16px;line-height:1.5;max-width:34ch;color:rgba(255,255,255,.82);">{{ googleCount }} reviews from artists, composers, agencies and brands.</p>
+            <p style="margin:8px 0 0;font-size:16px;line-height:1.5;max-width:34ch;color:rgba(255,255,255,.86);"><span data-g-count="">{{ googleCount }}</span> reviews from artists, composers, agencies and brands.</p>
           </div>
         </div>
-        <a href="https://gray-spark.com/google-reviews/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Read all reviews →</a>
+        <a data-g-link="" href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Read all reviews →</a>
       </div>
     </div>
 
@@ -426,7 +417,7 @@
             <li class="quote-card" style="position:relative;flex:none;width:400px;overflow:hidden;background:var(--surface2);border:1px solid var(--border);display:flex;flex-direction:column;gap:16px;padding:24px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
                 <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-                  <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700;">{{ q.initial }}</span>
+                  <span style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:700;" aria-hidden="true">{{ q.initial }}<sc-if value="{{ q.photo }}" hint-placeholder-val="{{ false }}"><img data-avatar="" data-src="{{ q.photo }}" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"></sc-if></span>
                   <div style="min-width:0;">
                     <p style="margin:0;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ q.name }}</p>
                     <p style="margin:3px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted2);">{{ q.role }}</p>
@@ -438,7 +429,7 @@
                 <span aria-hidden="true" style="font-size:14px;letter-spacing:.18em;color:var(--accent);">{{ q.stars }}</span>
                 <span style="font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--muted2);">{{ q.rating }} / 5</span>
               </div>
-              <p style="margin:0;color:rgba(255,255,255,.76);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ q.quote }}</p>
+              <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ q.quote }}</p>
               <p style="margin:auto 0 0;padding-top:12px;border-top:1px solid var(--border);font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">Verified Google review</p>
             </li>
           </sc-for>
@@ -452,7 +443,6 @@
     <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:40px;">
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;">
         <div style="display:flex;flex-direction:column;gap:16px;">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0;">06 / Studio tour</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Walk through the studio.</h2>
         </div>
         <p style="margin:0;max-width:44ch;color:var(--muted2);line-height:1.7;font-size:16px;text-wrap:pretty;">A short film of the whole 5,000 sq. ft. facility — reception, Studios A, B and C, the Academy rooms and the racks.</p>
@@ -465,15 +455,11 @@
           </div>
         </div>
         <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 35%, rgba(10,10,10,0) 60%, rgba(10,10,10,.7) 100%);"></div>
-        <div style="position:absolute;top:20px;left:20px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:#fff;">
-          <span class="gs-rec-dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></span>
-          <span>Preview</span>
-        </div>
         <button type="button" onClick="{{ playTour }}" aria-label="Watch the full studio tour" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:999px;padding:18px 30px 18px 24px;cursor:pointer;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.25em;box-shadow:0 16px 48px rgba(0,0,0,.45);transition:transform .3s ease;" style-hover="transform:translate(-50%,-50%) scale(1.05);">
           <span style="width:0;height:0;border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;"></span>
           <span>Watch the tour</span>
         </button>
-        <button type="button" data-sec="tour" onClick="{{ toggleSound }}" aria-label="Toggle sound" style="position:absolute;bottom:20px;right:20px;display:flex;align-items:center;gap:8px;background:rgba(10,10,10,.55);border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;padding:8px 16px;cursor:pointer;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;backdrop-filter:blur(4px);" style-hover="border-color:var(--accent);color:var(--accent);">● <span data-soundlabel="">unmute</span></button>
+        <button class="gs-sound" type="button" data-sec="tour" onClick="{{ toggleSound }}" aria-label="Unmute" title="Unmute" style="position:absolute;bottom:20px;right:20px;z-index:30;"><svg class="ico-off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="ico-on" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
       </div>
     </div>
   </section>
@@ -484,7 +470,6 @@
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;">
         <div class="reveal">
-          <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 12px;">07 / Studio spaces</p>
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Our studios.</h2>
         </div>
         <a href="facility/index.html" class="hover-underline" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--fg);">Tour the facility &rarr;</a>
@@ -497,7 +482,6 @@
             </div>
             <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--border);padding-top:16px;">
               <p style="margin:0;font-family:var(--display);font-size:clamp(26px,2.4vw,34px);text-transform:uppercase;line-height:1;">{{ s.name }}</p>
-              <span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);">{{ s.n }}</span>
             </div>
             <p style="margin:-6px 0 0;font-size:14px;line-height:1.6;color:var(--muted2);text-wrap:pretty;">{{ s.specLine }}</p>
           </a>
@@ -513,8 +497,8 @@
       <div class="reveal-left">
         <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 20px;">Powered by Neumann</p>
         <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5vw,84px);line-height:.94;letter-spacing:-.01em;margin:0;max-width:18ch;">Studio A is a <span style="color:var(--accent);font-style:italic;">Dolby Atmos</span> room.</h2>
-        <p style="margin:28px 0 0;max-width:56ch;color:rgba(255,255,255,.72);line-height:1.8;font-size:15px;text-wrap:pretty;">Studio A has been built as a Neumann-powered Dolby Atmos room, in partnership with Neumann and Sennheiser — from speaker selection and placement through to calibration and long-term support.</p>
-        <p style="margin:20px 0 0;max-width:56ch;color:rgba(255,255,255,.72);line-height:1.8;font-size:15px;text-wrap:pretty;">Studio A runs live film and OTT work, independent music releases, advertising and branded content, including large-scale campaigns mixed in Dolby Atmos.</p>
+        <p style="margin:28px 0 0;max-width:56ch;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Studio A has been built as a Neumann-powered Dolby Atmos room, in partnership with Neumann and Sennheiser — from speaker selection and placement through to calibration and long-term support.</p>
+        <p style="margin:20px 0 0;max-width:56ch;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Studio A runs live film and OTT work, independent music releases, advertising and branded content, including large-scale campaigns mixed in Dolby Atmos.</p>
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px;">
           <sc-for list="{{ atmosTags }}" as="t" hint-placeholder-count="3">
             <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;">{{ t }}</span>
@@ -523,7 +507,6 @@
       </div>
       <div class="reveal-right tinted-shot" style="position:relative;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;">
         <img loading="lazy" decoding="async" src="assets/studio-a-neumann.jpg" alt="Studio A — Neumann-powered Dolby Atmos room with timber diffusion and overhead array" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <span style="position:absolute;top:16px;left:16px;z-index:2;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);background:rgba(10,10,10,.72);padding:6px 10px;pointer-events:none;">● Studio A — 7.1.4</span>
       </div>
     </div>
   </section>
@@ -532,7 +515,6 @@
   <footer id="contact" style="padding:96px 24px 48px;">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="">
-        <p class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 24px;">08 / Contact</p>
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,8vw,148px);line-height:.88;letter-spacing:-.01em;max-width:15ch;margin:0;">Start your project.</h2>
         <a href="contact/index.html" class="reveal hover-lift" style="margin-top:40px;display:inline-flex;align-items:center;gap:16px;background:var(--accent);color:var(--accent-fg);padding:20px 32px;font-family:var(--display);font-size:22px;text-transform:uppercase;">Book a session <span>→</span></a>
       </div>
@@ -565,20 +547,25 @@
           </div>
         </div>
       </div>
-      <div style="margin-top:80px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
-        <span>© 2026 Gray Spark Audio — Est. 2011 Pune</span>
-        <div style="display:flex;gap:24px;">
-          <a href="#" class="hover-underline">Instagram</a>
-          <a href="#" class="hover-underline">YouTube</a>
-          <a href="#" class="hover-underline">LinkedIn</a>
+      <div class="foot-map" style="margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;">
+        <div style="position:relative;height:300px;border:1px solid var(--border);background:var(--surface);overflow:hidden;">
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:14px;">Open the studio in Google Maps &rarr;</a>
+          <iframe src="https://www.google.com/maps?q=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045&amp;output=embed" title="Map: Gray Spark Audio, Baner, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(90%) hue-rotate(180deg) brightness(.95) contrast(.9);"></iframe>
         </div>
-        <span style="color:var(--accent);">● All systems nominal</span>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gray+Spark+Audio+%26+Sound+Engineering+Academy%2C+Solitaire+Business+Hub%2C+Balewadi+High+Street%2C+Baner%2C+Pune+411045" target="_blank" rel="noopener" class="hover-underline" style="color:var(--accent);">Get directions &rarr;</a>
+          <a href="https://www.google.com/maps?cid=16484559966133856441" target="_blank" rel="noopener" class="hover-underline" style="color:var(--muted2);">View on Google Maps</a>
+        </div>
+      </div>
+      <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">
+        <span>© 2026 Gray Spark Audio — Est. 2011 Pune</span>
+        <div class="foot-social" style="display:flex;gap:10px;"><a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on Instagram" title="Instagram" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@graysparkaudio" target="_blank" rel="noopener" aria-label="Gray Spark Audio on YouTube" title="YouTube" class="gs-social"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg></a><a href="https://www.linkedin.com/company/gray-spark-audio/" target="_blank" rel="noopener" aria-label="Gray Spark Audio on LinkedIn" title="LinkedIn" class="gs-social"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06C21.6 9.04 22 11.5 22 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4Z"/></svg></a></div>
       </div>
     </div>
   </footer>
 
   <button id="gs-top" type="button" style="position:fixed;bottom:24px;right:24px;z-index:50;display:none;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);" style-hover="filter:brightness(1.1)">
-    <span class="gs-rec-dot" style="width:6px;height:6px;border-radius:50%;background:var(--accent-fg);"></span>Top
+    Top
   </button>
 
   <div id="gs-lightbox" onClick="{{ closeVideo }}" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:24px;">
@@ -590,7 +577,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sage on ink&quot;,&quot;options&quot;:[&quot;Original (voltage yellow)&quot;,&quot;Clay on ink&quot;,&quot;Sage on ink&quot;,&quot;Clay on slate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;heroVideo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroVideoId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;gyTD9ICFeok&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Book a session&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;googleScore&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5.0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;googleCount&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;502&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sage on ink&quot;,&quot;options&quot;:[&quot;Original (voltage yellow)&quot;,&quot;Clay on ink&quot;,&quot;Sage on ink&quot;,&quot;Clay on slate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;heroVideo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroVideoId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;gyTD9ICFeok&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;ctaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Book a session&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;googleScore&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;4.8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;googleCount&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;600+&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
 class Component extends DCLogic {
   pad(i) { return String(i).padStart(2, "0"); }
   yt(id) { return "https://img.youtube.com/vi/" + id + "/hqdefault.jpg"; }
@@ -626,14 +613,15 @@ class Component extends DCLogic {
         body: "We offer consultation in acoustics for the creation of recording spaces, studios, live venues, jam rooms, theaters and A/V setups of global standards. We take care in providing the best design for spaces so they're ready to be used for professional work in the realm of audio engineering." }
     ].map((s, i) => ({ ...s, num: pad(i + 1) }));
 
+    // Portfolio reel. `headline` is the one title shown for each project.
     const P = [
-      { n: "01", vimeo: "1246516925", img: "assets/icc-champions-trophy.jpg", imgAlt: "India lift the ICC Champions Trophy 2025", tag: "ICC Champions Trophy", title: "A global sports anthem, mixed for a billion viewers.", body: "Music and sound design for one of cricket's biggest stages \u2014 written, recorded and mixed in Baner.", slot: "gs-pf-icc", slotHint: "Drop an ICC Champions Trophy still" },
-      { yt: "7Sdabn2S-PQ", n: "02", tag: "KIA", title: "A soundtrack that moves with the machine.", body: "Dynamic brand music and sound design built to carry a campaign across films, cutdowns and platforms.", slot: "gs-pf-kia", slotHint: "Drop a KIA campaign still" },
-      { n: "03", tag: "Easy Wanderlings", title: "The indie record that sounds like a Sunday.", body: "Recording, mix and master \u2014 wide, warm and unhurried, the way the band plays it live in the room.", yt: "-3V4OpteifI", slot: "gs-pf-wanderlings", slotHint: "Drop an Easy Wanderlings still" },
-      { yt: "UOUMGKotXQ8", n: "04", tag: "BYOH \u2014 f16s", title: "A band record cut with the amps still ringing.", body: "Tracking, production and mix for one of the country's most distinctive rock outfits.", slot: "gs-pf-f16s", slotHint: "Drop a BYOH / f16s still" },
-      { yt: "4fuTJMyEHWk", n: "05", tag: "Dex \u2014 audio tours", title: "Thousands of narrated minutes, one consistent voice.", body: "AI-leveraged voice production, music and sound design for audio tours \u2014 produced at volume without losing the thread.", slot: "gs-pf-dex", slotHint: "Drop a Dex audio-tour still" },
-      { n: "06", tag: "Netflix \u2014 Sacred Games", title: "The show that pressed record on prestige TV in India.", body: "Location recording, ADR and post \u2014 cut inside the live room while the sirens still rang in our ears.", yt: "gSyY8Aav2e0", slot: "gs-pf-sacred", slotHint: "Drop a Sacred Games still" },
-      { yt: "50GJ7D_00NA", n: "07", img: "assets/varshangalkku-shesham.jpg", tag: "Varshangalkku Shesham", title: "A feature that leans on its score to carry the years.", body: "Film music and sound design \u2014 dialogue, score and mix held to the frame from first cut to final print.", slot: "gs-pf-varsha", slotHint: "Drop a Varshangalkku Shesham still" }
+      { vimeo: "1246516925", img: "assets/icc-champions-trophy.jpg", imgAlt: "India lift the ICC Champions Trophy 2025", headline: "ICC Champions Trophy", body: "Music and sound design for one of cricket's biggest stages \u2014 written, recorded and mixed in Baner." },
+      { yt: "7Sdabn2S-PQ", headline: "KIA", body: "Dynamic brand music and sound design built to carry a campaign across films, cutdowns and platforms." },
+      { yt: "-3V4OpteifI", headline: "Easy Wanderlings", body: "Recording, mix and master \u2014 wide, warm and unhurried, the way the band plays it live in the room." },
+      { yt: "UOUMGKotXQ8", headline: "f16s", body: "Tracking, production and mix for one of the country's most distinctive rock outfits." },
+      { yt: "4fuTJMyEHWk", headline: "Dex Audio Tours", body: "AI-leveraged voice production, music and sound design for audio tours \u2014 produced at volume without losing the thread." },
+      { yt: "gSyY8Aav2e0", headline: "Sacred Games", body: "Location recording, ADR and post \u2014 cut inside the live room while the sirens still rang in our ears." },
+      { yt: "50GJ7D_00NA", img: "assets/varshangalkku-shesham.jpg", headline: "Varshangalkku Shesham", body: "Film music and sound design \u2014 dialogue, score and mix held to the frame from first cut to final print." }
     ];
     // Each chapter shows a still while its video loads (and instead of one on
     // chapters without a video). YouTube chapters (`yt`) default to the video's
@@ -643,7 +631,7 @@ class Component extends DCLogic {
       ...c,
       railnum: pad(i + 1),
       img: c.img || (c.yt ? "https://i.ytimg.com/vi/" + c.yt + "/maxresdefault.jpg" : ""),
-      imgAlt: c.imgAlt || c.tag + " \u2014 project still"
+      imgAlt: c.imgAlt || c.headline + " \u2014 project still"
     }));
 
     const usps = [
@@ -684,27 +672,30 @@ class Component extends DCLogic {
     // array for the live pull (Places API details.reviews, cached server-side)
     // and the cards render unchanged.
     const Q = [
-      { name: "Kunal More", role: "Recording \u00b7 Mix \u00b7 Master", rating: 5, quote: "Professional, welcoming and incredibly skilled. The recording was seamless, the mixing impeccable, and the mastering gave my tracks that polished, professional finish. Special thanks to Ajay, Nikita and Ronak \u2014 highly recommended." },
-      { name: "Conrad Bhengra", role: "Recording artist", rating: 5, quote: "I've recorded here a few times. Great people, equipment is superb and overall amazing vibe. Highly recommend." },
-      { name: "Deepak Arya", role: "Academy family", rating: 5, quote: "My younger brother went for the course and now he is a great music producer in our state. All thanks to GSA, Pune for their guidance and support." },
-      { name: "Kartikeya Chaturvedi", role: "Songwriter", rating: 5, quote: "Great space for your audio needs! I recommend all songwriters to prefer this space." },
-      { name: "Shreya Bajpai", role: "Artist", rating: 5, quote: "Had a great time recording a song for my album. Amazing team and space." },
-      { name: "Swapnil Sakala", role: "Client", rating: 5, quote: "The greatest, professional and well-experienced sound engineers." }
+      { name: "Conrad Bhengra", photo: "assets/reviews/conrad-bhengra.jpg", role: "Recording artist", rating: 5, quote: "I've recorded here a few times. Great people, equipment is superb and overall amazing vibe. Highly recommend." },
+      { name: "Deepak Arya", photo: "assets/reviews/deepak-arya.jpg", role: "Academy family", rating: 5, quote: "My younger brother went for the course and now he is a great music producer in our state. All thanks to GSA, Pune for their guidance and support." },
+      { name: "Kartikeya Chaturvedi", photo: "assets/reviews/kartikeya-chaturvedi.jpg", role: "Songwriter", rating: 5, quote: "Great space for your audio needs! I recommend all songwriters to prefer this space." },
+      { name: "Shreya Bajpai", photo: "assets/reviews/shreya-bajpai.jpg", role: "Artist", rating: 5, quote: "Had a great time recording a song for my album. Amazing team and space." },
+      { name: "Swapnil Sakala", photo: "assets/reviews/swapnil-sakala.jpg", role: "Client", rating: 5, quote: "The greatest, professional and well-experienced sound engineers." }
+    // Reviewer photos are the reviewers' own Google profile pictures, saved in
+    // assets/reviews/. Without one (or if a file is missing) the card shows the
+    // reviewer's initial.
     ].map((q) => ({
       ...q,
+      photo: q.photo || "",
       initial: q.name.trim().charAt(0).toUpperCase(),
       stars: "★★★★★".slice(0, Math.round(q.rating)) + "☆☆☆☆☆".slice(0, 5 - Math.round(q.rating))
     }));
     const quotes = [...Q, ...Q].map((q, i) => ({ ...q, num: pad((i % Q.length) + 1) }));
 
-    return { brands, stats, services, portfolio: portfolio.map((c) => { const [client, project] = String(c.tag || "").split(/\s+\u2014\s+|\s+—\s+/); return { ...c, client: client || c.tag, project: project || "" }; }), tour, usps, studios, atmosTags, quotes };
+    return { brands, stats, services, portfolio, tour, usps, studios, atmosTags, quotes };
   }
 
   renderVals() {
     return Object.assign({}, this.getData(), {
       ctaLabel: this.props.ctaLabel ?? "Book a session",
-      googleScore: this.props.googleScore ?? "5.0",
-      googleCount: this.props.googleCount ?? "502",
+      googleScore: this.props.googleScore ?? "4.8",
+      googleCount: this.props.googleCount ?? "600+",
       stopProp: (e) => e.stopPropagation(),
       openVideo: (e) => this._openVideo(e.currentTarget.getAttribute("data-yt")),
       closeVideo: () => this._closeVideo(),
@@ -918,11 +909,19 @@ class Component extends DCLogic {
     const on = !this._soundOn[secId];
     this._soundOn[secId] = on;
     const sec = document.getElementById(secId);
-    const label = sec && sec.querySelector("[data-soundlabel]");
-    if (label) label.textContent = on ? "mute" : "unmute";
+    this._paintSound(secId, on);
     const rec = this._players && this._players[secId];
     if (rec && rec.ready) { try { on ? rec.player.unMute() : rec.player.mute(); } catch (e) {} }
     if (sec) sec.querySelectorAll("[data-vimeo] iframe").forEach((f) => this._vimeoSound(f, on));
+  }
+
+  // Show the sound state on the section's speaker button(s).
+  _paintSound(secId, on) {
+    document.querySelectorAll('.gs-sound[data-sec="' + secId + '"]').forEach((b) => {
+      b.toggleAttribute("data-sound-on", !!on);
+      b.setAttribute("aria-label", on ? "Mute" : "Unmute");
+      b.setAttribute("title", on ? "Mute" : "Unmute");
+    });
   }
 
   _vimeoCmd(frame, method, value) {
@@ -947,7 +946,7 @@ class Component extends DCLogic {
     return {
       "Original (voltage yellow)": { "--bg": "#0a0a0a", "--fg": "#fafafa", "--surface": "#0d0d0d", "--surface2": "#242424", "--muted": "#8f8f8f", "--muted2": "#a6a6a6", "--border": "#333", "--accent": "oklch(0.9 0.19 100)", "--accent-fg": "#0a0a0a" },
       "Clay on ink": { "--bg": "#15272E", "--fg": "#F7F0E2", "--surface": "#122127", "--surface2": "#2b3d43", "--muted": "#8fa0a3", "--muted2": "#a8b6b8", "--border": "#2f424a", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" },
-      "Sage on ink": { "--bg": "#12191C", "--fg": "#F4ECE2", "--surface": "#0F1517", "--surface2": "#262F33", "--muted": "#8E9799", "--muted2": "#ABB2B3", "--border": "#2A3437", "--accent": "#f46530", "--accent-fg": "#140B06" },
+      "Sage on ink": { "--bg": "#000000", "--fg": "#F4ECE2", "--surface": "#0A0A0A", "--surface2": "#1A1A1A", "--muted": "#A8A8A8", "--muted2": "#D0D0D0", "--border": "#262626", "--accent": "#f46530", "--accent-fg": "#140B06" },
       "Clay on slate": { "--bg": "#2b3636", "--fg": "#F7F0E2", "--surface": "#26312f", "--surface2": "#3f4e4f", "--muted": "#9aa6a4", "--muted2": "#b3bdbb", "--border": "#3c4a48", "--accent": "#A2664B", "--accent-fg": "#F7F0E2" }
     };
   }
