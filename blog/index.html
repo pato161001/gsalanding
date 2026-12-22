@@ -15,6 +15,16 @@ document.addEventListener("securitypolicyviolation", function (e) {
   if (/google\./.test(e.blockedURI || "")) document.querySelectorAll(".foot-map iframe").forEach(function (f) { f.remove(); });
 });
 </script>
+<script src="posts.js"></script>
+<script>
+// Post images come from the academy site; if one can't load, the card shows its category instead.
+document.addEventListener("error", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("bp-img")) t.classList.add("is-broken"); }, true);
+(function () {
+  var mark = function () { document.querySelectorAll("img.bp-img").forEach(function (i) { if (i.complete && !i.naturalWidth && i.getAttribute("src")) i.classList.add("is-broken"); }); };
+  new MutationObserver(function () { setTimeout(mark, 50); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "src"] });
+  setInterval(mark, 1500);
+})();
+</script>
 <script src="../vendor/support.js"></script>
 <link rel="stylesheet" href="../vendor/mobile.css">
 <script src="../vendor/mobile.js" defer></script>
@@ -53,6 +63,18 @@ document.addEventListener("securitypolicyviolation", function (e) {
   [data-stagger].is-in > *:nth-child(3){ animation-delay:160ms; }
   .hover-underline { position:relative; }
   .nav-links a { transition: color .25s; }
+  /* blog cards */
+  .bp-tools { border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:40px; }
+  .bp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:20px; }
+  .bp-card { border:1px solid var(--border); background:var(--bg); display:flex; flex-direction:column; transition:border-color .3s, transform .45s cubic-bezier(.16,1,.3,1); }
+  .bp-card:hover { border-color:color-mix(in srgb, var(--accent) 55%, transparent); transform:translateY(-4px); }
+  .bp-media { position:relative; overflow:hidden; border:1px solid var(--border); background:radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, var(--accent) 22%, #111) 0%, #0b0b0b 62%); }
+  .bp-def { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.95) brightness(.9); transition:transform .6s cubic-bezier(.16,1,.3,1); }
+  .bp-card:hover .bp-def, .bp-feat:hover .bp-def { transform:scale(1.04); }
+  .bp-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+  .bp-img.is-broken { display:none; }
+  .bp-card:hover .bp-img, .bp-feat:hover .bp-img { transform:scale(1.04); }
+  .bp-tag { position:absolute; top:12px; left:12px; font-family:var(--mono); font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); background:color-mix(in srgb, var(--bg) 84%, transparent); padding:5px 9px; pointer-events:none; }
   .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
   .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
   .nav-links a:hover { color: var(--fg); }
@@ -75,17 +97,14 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
-    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#25D366;border:1px solid #25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.08);transform:scale(1.06);">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.1 1.7-.1.6-.3 1-.8 1.2-1.4.1-.3.1-.6 0-.9l-.5-.4z"></path></svg>
     </a>
-    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;border:1px solid #fff;color:#000;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(.92);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
     </a>
-    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);border:1px solid var(--accent);color:var(--accent-fg);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.1);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-    </a>
-    <a data-label="Email" href="mailto:nikitab@gray-spark.com" aria-label="Email" title="nikitab@gray-spark.com" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m3 7 9 6 9-6"></path></svg>
     </a>
   </nav>
 
@@ -98,25 +117,20 @@ document.addEventListener("securitypolicyviolation", function (e) {
       <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline">AI Audio</a>
-        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
         <a href="../facility/index.html" class="hover-underline">Facility</a>
         <a href="../blog/index.html" class="hover-underline" style="color:var(--accent);">Blog</a>
         <a href="../pr/index.html" class="hover-underline">PR</a>
         <a href="../contact/index.html" class="hover-underline">Contact</a>
+        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
       </nav>
-      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
+      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:13px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
 
   <!-- PAGE HERO -->
   <section class="hero" id="top" style="position:relative;height:100svh;min-height:760px;overflow:hidden;">
-    <img src="../assets/story-hands.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-    <div data-videofade="" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#000;">
-      <div data-videohost="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,178vh,1352px);height:max(100vh,760px,56.25vw);">
-        <div style="width:100%;height:100%;"></div>
-      </div>
-    </div>
+    <img src="../assets/studio-production.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;">
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(255,180,60,.32), rgba(120,60,10,.5));"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
@@ -134,54 +148,60 @@ document.addEventListener("securitypolicyviolation", function (e) {
     </div>
   </section>
 
-  <!-- MIGRATION NOTICE -->
-  <section style="padding:32px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
-      <p style="margin:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted2);max-width:64ch;line-height:2;">Layout ready &mdash; posts still to be migrated from the existing blog. Drop a cover image into any card and replace the placeholder text with the real post.</p>
-      <a href="https://gray-spark.com/blogs/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 20px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">View the current blog &rarr;</a>
-    </div>
-  </section>
-
   <!-- FEATURED -->
   <section style="padding:80px 24px;border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;">
-      <p data-reveal class="reveal" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 32px;">Featured post</p>
-      <a data-reveal href="#" class="two-col" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;">
-        <div class="reveal-scale" style="position:relative;aspect-ratio:16/10;border:1px solid var(--border);overflow:hidden;">
-          <image-slot id="gs-blog-featured" shape="rect" fit="cover" placeholder="Drop the featured post cover" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+      <p data-reveal class="reveal" style="font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin:0 0 32px;">Latest post</p>
+      <a data-reveal href="{{ featured.href }}" target="_blank" rel="noopener" class="two-col bp-feat" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;">
+        <div class="reveal-scale bp-media" style="aspect-ratio:16/9;">
+          <img class="bp-def" src="{{ featured.def }}" alt="" decoding="async">
+          <sc-if value="{{ featured.hasImg }}">
+            <img class="bp-img" src="{{ featured.img }}" alt="" loading="eager" decoding="async">
+          </sc-if>
         </div>
         <div class="reveal">
-          <p style="margin:0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">Category &middot; date</p>
-          <h2 style="margin:20px 0 0;font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.8vw,58px);line-height:1.02;letter-spacing:-.01em;">Featured post headline goes here</h2>
-          <p style="margin:22px 0 0;max-width:46ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;">The standfirst or first paragraph of the migrated post sits here, two or three lines long, enough to earn the click.</p>
-          <span class="hover-underline" style="margin-top:26px;display:inline-flex;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">Read the post &rarr;</span>
+          <p style="margin:0;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);">{{ featured.cat }} &middot; {{ featured.date }}</p>
+          <h2 style="margin:20px 0 0;font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.8vw,58px);line-height:1.02;letter-spacing:-.01em;">{{ featured.title }}</h2>
+          <p style="margin:22px 0 0;max-width:50ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;">{{ featured.excerpt }}</p>
+          <span class="hover-underline" style="margin-top:26px;display:inline-flex;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;color:var(--accent);">Read the post &nearr;</span>
         </div>
       </a>
     </div>
   </section>
 
   <!-- POST GRID -->
-  <section style="padding:80px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
+  <section id="posts" style="padding:80px 24px;border-bottom:1px solid var(--border);background:var(--surface);scroll-margin-top:72px;">
     <div style="max-width:1440px;margin:0 auto;">
-      <div data-reveal style="display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:40px;">
-        <sc-for list="{{ catTabs }}" as="t" hint-placeholder-count="5">
-          <button type="button" data-cat="{{ t.key }}" onClick="{{ pickCat }}" style="{{ t.style }}">{{ t.label }}</button>
-        </sc-for>
+      <div data-reveal class="bp-tools">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <sc-for list="{{ catTabs }}" as="t" hint-placeholder-count="8">
+            <button type="button" data-cat="{{ t.key }}" onClick="{{ pickCat }}" style="{{ t.style }}">{{ t.label }} <span style="opacity:.55;">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;">
-        <sc-for list="{{ posts }}" as="p" hint-placeholder-count="6">
-          <a href="#" class="post" style="border:1px solid var(--border);background:var(--bg);display:flex;flex-direction:column;">
-            <div style="position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--border);overflow:hidden;">
-              <image-slot id="{{ p.slot }}" shape="rect" fit="cover" placeholder="Drop post cover" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
-              <span style="position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);background:color-mix(in srgb, var(--bg) 80%, transparent);padding:5px 9px;pointer-events:none;">{{ p.cat }}</span>
+      <div class="bp-grid">
+        <sc-for list="{{ posts }}" as="p" hint-placeholder-count="12">
+          <a href="{{ p.href }}" target="_blank" rel="noopener" class="post bp-card">
+            <div class="bp-media" style="aspect-ratio:16/9;border-width:0 0 1px 0;">
+              <img class="bp-def" src="{{ p.def }}" alt="" loading="lazy" decoding="async">
+              <sc-if value="{{ p.hasImg }}">
+                <img class="bp-img" src="{{ p.img }}" alt="" loading="lazy" decoding="async">
+              </sc-if>
+              <span class="bp-tag">{{ p.cat }}</span>
             </div>
-            <div style="padding:24px;display:flex;flex-direction:column;gap:14px;flex:1;">
+            <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1;">
               <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:21px;line-height:1.08;">{{ p.title }}</p>
-              <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.7;font-size:13px;">{{ p.excerpt }}</p>
-              <p style="margin:auto 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ p.meta }}</p>
+              <p style="margin:0;color:color-mix(in srgb, var(--fg) 80%, transparent);line-height:1.7;font-size:13.5px;">{{ p.excerpt }}</p>
+              <p style="margin:auto 0 0;padding-top:6px;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted2);">{{ p.date }}</p>
             </div>
           </a>
         </sc-for>
+      </div>
+      <div style="margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+        <p style="margin:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted2);">{{ shownNote }}</p>
+        <sc-if value="{{ hasMore }}">
+          <button type="button" onClick="{{ loadMore }}" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;cursor:pointer;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Load more posts &darr;</button>
+        </sc-if>
       </div>
     </div>
   </section>
@@ -254,36 +274,42 @@ document.addEventListener("securitypolicyviolation", function (e) {
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sage on ink&quot;,&quot;options&quot;:[&quot;Original (voltage yellow)&quot;,&quot;Clay on ink&quot;,&quot;Sage on ink&quot;,&quot;Clay on slate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
 class Component extends DCLogic {
-  state = { cat: "all" };
+  state = { cat: "all", limit: 12 };
 
   renderVals() {
-    const TABS = [
-      { key: "all", label: "All posts" },
-      { key: "recording", label: "Recording" },
-      { key: "mixing", label: "Mixing & mastering" },
-      { key: "production", label: "Production" },
-      { key: "gear", label: "Gear & acoustics" },
-      { key: "academy", label: "Academy" }
-    ];
-    const base = "font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.22em;padding:12px 18px;cursor:pointer;transition:background .3s,color .3s,border-color .3s;border:1px solid ";
+    const ALL = window.GS_POSTS || [];
+    const NAMES = { E: "Educational", I: "Industry updates", S: "Software & equipment", U: "Tutorials", C: "Careers", L: "From the live room", T: "Students speak", M: "Miscellaneous" };
+    const ORDER = ["E", "I", "S", "U", "C", "L", "T", "M"];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const UP = "https://academy.gray-spark.com/wp-content/uploads/";
+    const fmt = (d) => { const p = d.split("-"); return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; };
+    // label a post by its most specific category (Educational / Industry updates are on most posts)
+    const PRIORITY = ["L", "T", "C", "U", "S", "M", "I", "E"];
+    const prim = (codes) => PRIORITY.find((c) => codes.indexOf(c) > -1) || "";
+    const toPost = (r) => ({
+      date: fmt(r[0]), href: "https://academy.gray-spark.com/" + r[1] + "/", title: r[2], excerpt: r[3],
+      codes: r[4], cat: prim(r[4]) ? NAMES[prim(r[4])] : "Blog", img: r[5] ? UP + r[5] : "", hasImg: !!r[5],
+      def: "../assets/blog-cat/" + (prim(r[4]) || "blog") + ".jpg"
+    });
+    const posts0 = ALL.map(toPost);
+    const fi = Math.max(0, posts0.findIndex((p) => p.hasImg));
+    const featured = posts0[fi] || { title: "", excerpt: "", href: "#", cat: "", date: "", img: "", def: "../assets/blog-cat/blog.jpg" };
+    const rest = posts0.filter((p, i) => i !== fi);
+
     const active = this.state.cat;
-    const catTabs = TABS.map((t) => ({
-      ...t,
-      style: base + (active === t.key ? "var(--accent);background:var(--accent);color:var(--accent-fg);" : "var(--border);background:transparent;color:var(--muted2);")
-    }));
+    const base = "font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.2em;padding:12px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s;border:1px solid ";
+    const tabs = [{ key: "all", label: "All posts", n: rest.length }].concat(ORDER.map((k) => ({ key: k, label: NAMES[k], n: rest.filter((p) => p.codes.indexOf(k) > -1).length })).filter((t) => t.n > 0));
+    const catTabs = tabs.map((t) => ({ ...t, count: String(t.n),
+      style: base + (active === t.key ? "var(--accent);background:var(--accent);color:var(--accent-fg);" : "var(--border);background:transparent;color:var(--muted2);") }));
 
-    const label = (TABS.find((t) => t.key === active) || TABS[0]).label;
-    const posts = [1, 2, 3, 4, 5, 6].map((i) => ({
-      slot: "gs-blog-" + active + "-" + i,
-      cat: active === "all" ? "Category" : label,
-      title: "Migrated post title " + String(i).padStart(2, "0"),
-      excerpt: "Replace with the post's opening lines once the content is brought across from the existing blog.",
-      meta: "To be migrated \u00b7 " + (active === "all" ? "all categories" : label)
-    }));
-
+    const list = active === "all" ? rest : rest.filter((p) => p.codes.indexOf(active) > -1);
+    const shown = list.slice(0, this.state.limit).map((p) => active === "all" ? p : { ...p, cat: NAMES[active], def: "../assets/blog-cat/" + active + ".jpg" });
     return {
-      catTabs, posts,
-      pickCat: (e) => this.setState({ cat: e.currentTarget.getAttribute("data-cat") })
+      featured, catTabs, posts: shown,
+      hasMore: shown.length < list.length,
+      shownNote: "Showing " + shown.length + " of " + list.length + " posts",
+      pickCat: (e) => this.setState({ cat: e.currentTarget.getAttribute("data-cat"), limit: 12 }),
+      loadMore: () => this.setState({ limit: this.state.limit + 12 })
     };
   }
 
@@ -341,7 +367,6 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this._setupHeroVideo(this.props.heroVideoId ?? "gyTD9ICFeok");
     // Reveal-on-scroll: re-scanned on scroll/resize so sections rendered after
     // mount (and tall blocks that never cross a percentage threshold) still fire.
     const sweepReveals = () => {
