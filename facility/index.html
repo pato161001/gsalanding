@@ -56,6 +56,40 @@ document.addEventListener("securitypolicyviolation", function (e) {
   [data-stagger].is-in > *:nth-child(6){ animation-delay:400ms; }
   .hover-underline { position:relative; }
   .nav-links a { transition: color .25s; }
+  /* hero: crossfading photo carousel with a slow zoom (same as the Studio page) */
+  .hero-carousel { position:absolute; inset:0; overflow:hidden; background:#000; }
+  .hc-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.08); transition:opacity 1.6s ease; }
+  .hc-slide.is-on { opacity:1; animation:hc-zoom 7.5s linear forwards; }
+  @keyframes hc-zoom { from { transform:scale(1.08); } to { transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hc-slide, .hc-slide.is-on { animation:none; transform:none; transition:opacity .8s ease; } }
+  /* studio blocks: alternate sides, readable copy, tags as chips */
+  @media (min-width:901px) { #rooms .room:nth-child(even) .room-media { order:2; } #rooms .room:nth-child(even) .room-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) !important; } }
+  .room-copy h3 { margin:0; }
+  .room-body { margin:22px 0 0; max-width:52ch; color:color-mix(in srgb, var(--fg) 88%, transparent); line-height:1.75; font-size:clamp(16px,1.2vw,18px); text-wrap:pretty; }
+  .room-tags { margin:26px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; }
+  .room-tags .gs-tag { font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.16em; color:var(--fg); border:1px solid color-mix(in srgb, var(--fg) 30%, transparent); padding:9px 13px; }
+  /* gallery: even 4-column grid */
+  .gal-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:clamp(150px,15vw,230px); gap:12px; }
+  .gal-grid > div { position:relative; border:1px solid var(--border); overflow:hidden; background:#000; }
+  .gal-grid img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.16,1,.3,1); }
+  .gal-grid > div:hover img { transform:scale(1.05); }
+  @media (max-width:760px) { .gal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:150px; } }
+  /* equipment list */
+  .eq-tabs { display:flex; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:24px; margin-bottom:40px; }
+  .eq-tab { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.2em; padding:12px 18px; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--muted2); }
+  .eq-tab[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--accent-fg); }
+  .eq-cat { margin-top:56px; }
+  .eq-cat:first-of-type { margin-top:0; }
+  .eq-cat-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:8px; }
+  .eq-cat-name { margin:0; font-family:var(--display); text-transform:uppercase; font-size:clamp(26px,2.6vw,40px); line-height:1; }
+  .eq-cat-count { font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .eq-row { display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1.4fr) auto; align-items:center; gap:20px; padding:16px 0; border-bottom:1px solid var(--border); }
+  .eq-name { margin:0; font-size:clamp(17px,1.3vw,20px); font-weight:600; color:var(--fg); }
+  .eq-type { margin:0; font-size:15px; color:color-mix(in srgb, var(--fg) 78%, transparent); }
+  .eq-rooms { margin:0; font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .eq-link { font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted2); white-space:nowrap; }
+  .eq-link:hover { color:var(--accent); }
+  @media (max-width:760px) { .eq-row { grid-template-columns:minmax(0,1fr) auto; gap:6px 16px; } .eq-type, .eq-rooms { grid-column:1; } .eq-link { grid-column:2; grid-row:1; } }
   /* feature tags: fill with the accent on hover */
   .gs-tag { display:inline-block; transition: background .25s, color .25s, border-color .25s, transform .25s; }
   .gs-tag:hover { background: var(--accent) !important; color: var(--accent-fg) !important; border-color: var(--accent) !important; transform: translateY(-2px); }
@@ -145,19 +179,21 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
   <!-- PAGE HERO -->
   <section class="hero" id="top" style="position:relative;height:100svh;min-height:760px;overflow:hidden;">
-    <img src="../assets/studio-a-live-room.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-    <div data-videofade="" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#000;">
-      <div data-videohost="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,178vh,1352px);height:max(100vh,760px,56.25vw);">
-        <div style="width:100%;height:100%;"></div>
-      </div>
+    <div class="hero-carousel" aria-hidden="true">
+      <img class="hc-slide is-on" src="../assets/studio-a-live-room.jpg" alt="" fetchpriority="high">
+      <img class="hc-slide" data-hc-src="../assets/gallery-drums-booth.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/vo-studio-b.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-c-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/gallery-piano.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-x-room-2.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-xyz-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/gallery-drums-top.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-a-neumann.jpg" alt="" decoding="async">
     </div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(255,180,60,.32), rgba(120,60,10,.5));"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
 
-    <div class="gs-fadein" style="position:absolute;top:96px;left:24px;z-index:10;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">
-      <a href="../index.html">Home</a><span style="color:rgba(255,255,255,.45);">/</span><span style="color:#fff;">Our facility</span>
-    </div>
 
     <div class="hero-body" style="position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 24px 28px;max-width:1440px;margin:0 auto;">
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">
@@ -196,15 +232,13 @@ document.addEventListener("securitypolicyviolation", function (e) {
                   <img loading="lazy" decoding="async" data-src="{{ r.img }}" alt="{{ r.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                 </sc-if>
               </div>
-              <div class="reveal">
-                <h3 style="margin:8px 0 0;font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.01em;">{{ r.name }}</h3>
+              <div class="reveal room-copy">
+                <h3 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.01em;">{{ r.name }}</h3>
                 <div style="margin-top:20px;height:1px;width:64px;background:var(--accent);"></div>
-                <p style="margin:22px 0 0;max-width:46ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ r.body }}</p>
-                <ul style="margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;">
+                <p class="room-body">{{ r.body }}</p>
+                <ul class="room-tags">
                   <sc-for list="{{ r.specs }}" as="sp" hint-placeholder-count="4">
-                    <li style="display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted2);">
-                      <span style="width:5px;height:5px;flex:none;background:var(--accent);"></span>{{ sp }}
-                    </li>
+                    <li class="gs-tag">{{ sp }}</li>
                   </sc-for>
                 </ul>
               </div>
@@ -215,31 +249,6 @@ document.addEventListener("securitypolicyviolation", function (e) {
     </div>
   </section>
 
-  <!-- VIDEO TOUR (single film) -->
-  <section id="tour" style="padding:96px 24px;border-bottom:1px solid var(--border);">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:40px;">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;">
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Walk through the studio.</h2>
-        </div>
-        <p style="margin:0;max-width:44ch;color:var(--muted2);line-height:1.7;font-size:16px;text-wrap:pretty;">A short film of the whole 5,000 sq. ft. facility — reception, Studios A, B and C, the Academy rooms and the racks.</p>
-      </div>
-      <div data-tourframe="" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid var(--border);">
-        <img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/xswVSJNWMOs/maxresdefault.jpg" alt="Gray Spark studio tour" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <div data-videofade="" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .8s ease;background:#000;">
-          <div data-videohost="" style="position:absolute;inset:0;">
-            <div style="width:100%;height:100%;"></div>
-          </div>
-        </div>
-        <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 35%, rgba(10,10,10,0) 60%, rgba(10,10,10,.7) 100%);"></div>
-        <button type="button" data-yt="xswVSJNWMOs" onClick="{{ playTour }}" aria-label="Watch the full studio tour" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:999px;padding:18px 30px 18px 24px;cursor:pointer;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.25em;box-shadow:0 16px 48px rgba(0,0,0,.45);transition:transform .3s ease;" style-hover="transform:translate(-50%,-50%) scale(1.05);">
-          <span style="width:0;height:0;border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent;"></span>
-          <span>Watch the tour</span>
-        </button>
-        <button class="gs-sound" type="button" data-sec="tour" onClick="{{ toggleSound }}" aria-label="Unmute" title="Unmute" style="position:absolute;bottom:20px;right:20px;z-index:30;"><svg class="ico-off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="ico-on" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
-      </div>
-    </div>
-  </section>
 
 
   <!-- GALLERY -->
@@ -249,39 +258,17 @@ document.addEventListener("securitypolicyviolation", function (e) {
         <div class="reveal">
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Studio details.</h2>
         </div>
-        <p class="reveal" style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);max-width:26ch;text-align:right;margin:0;">nine frames from<br>the working floor</p>
       </div>
-      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));grid-auto-rows:200px;gap:12px;">
+      <div data-reveal class="gal-grid">
         <sc-for list="{{ gallery }}" as="g">
-          <div class="tinted-shot" style="position:relative;border:1px solid var(--border);overflow:hidden;background:#000;grid-column:{{ g.span }};grid-row:{{ g.row }};">
-            <sc-if value="{{ g.img }}" hint-placeholder-val="{{ false }}">
-              <img loading="lazy" decoding="async" data-src="{{ g.img }}" alt="{{ g.hint }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-            </sc-if>
+          <div style="grid-column:{{ g.span }};grid-row:{{ g.row }};">
+            <img loading="lazy" decoding="async" src="{{ g.img }}" alt="{{ g.hint }}">
           </div>
         </sc-for>
       </div>
     </div>
   </section>
 
-  <!-- MICS -->
-  <section id="mics" style="padding:96px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
-    <div style="max-width:1440px;margin:0 auto;">
-      <div data-reveal class="two-col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;">
-        <div class="reveal-left">
-          <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(34px,5vw,80px);line-height:.94;letter-spacing:-.01em;margin:0;max-width:16ch;">Microphones.</h2>
-          <p style="margin:28px 0 0;max-width:50ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">A locker built over fifteen years &mdash; large-diaphragm condensers for vocals, ribbons for brass and guitar cabs, dynamics for drums, and matched pairs for rooms and orchestral work. As a Neumann partner, our monitoring and mic selection is specified alongside the manufacturer.</p>
-          <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px;">
-            <sc-for list="{{ micTags }}" as="t" hint-placeholder-count="4">
-              <span class="gs-tag" style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;">{{ t }}</span>
-            </sc-for>
-          </div>
-        </div>
-        <div class="reveal-right tinted-shot" style="position:relative;aspect-ratio:1;border:1px solid var(--border);overflow:hidden;background:#000;">
-          <img loading="lazy" decoding="async" src="../assets/mic-locker.jpg" alt="A large-diaphragm condenser on the boom, lit by candlelight against the stone wall" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- EQUIPMENT LIST -->
   <section id="equipment" style="padding:96px 24px;border-bottom:1px solid var(--border);">
@@ -290,21 +277,30 @@ document.addEventListener("securitypolicyviolation", function (e) {
         <div class="reveal">
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Equipment.</h2>
         </div>
-        <a href="../contact/index.html" class="reveal" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Request the full list &rarr;</a>
+        <a href="../contact/index.html" class="reveal" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Ask about the gear &rarr;</a>
       </div>
-      <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1px;padding:1px;">
-        <sc-for list="{{ equipment }}" as="e" hint-placeholder-count="6">
-          <div style="background:var(--bg);outline:1px solid var(--border);padding:32px 28px;">
-            <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:22px;line-height:1.05;">{{ e.name }}</p>
-            <ul style="margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;">
-              <sc-for list="{{ e.items }}" as="it" hint-placeholder-count="4">
-                <li style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted2);padding-bottom:10px;border-bottom:1px solid var(--border);">{{ it }}</li>
-              </sc-for>
-            </ul>
-          </div>
+      <div class="eq-tabs" role="group" aria-label="Show equipment for">
+        <sc-for list="{{ eqTabs }}" as="t" hint-placeholder-count="7">
+          <button type="button" class="eq-tab" data-room="{{ t.key }}" aria-pressed="{{ t.on }}" onClick="{{ pickRoom }}">{{ t.label }}</button>
         </sc-for>
       </div>
-      <p style="margin:28px 0 0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">Category structure in place &mdash; import the full line-by-line list from the studio&rsquo;s master equipment sheet.</p>
+      <sc-for list="{{ eqShown }}" as="c" hint-placeholder-count="6">
+        <div class="eq-cat">
+          <div class="eq-cat-head">
+            <h3 class="eq-cat-name">{{ c.name }}</h3>
+            <span class="eq-cat-count">{{ c.count }}</span>
+          </div>
+          <sc-for list="{{ c.items }}" as="it" hint-placeholder-count="4">
+            <div class="eq-row">
+              <p class="eq-name">{{ it.name }}</p>
+              <p class="eq-type">{{ it.type }}</p>
+              <p class="eq-rooms">{{ it.where }}</p>
+              <a class="eq-link" href="{{ it.href }}" target="_blank" rel="noopener" style="{{ it.linkStyle }}" tabindex="{{ it.tab }}">Specs &rarr;</a>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <p style="margin:32px 0 0;font-size:14px;color:var(--muted2);">Amps marked &ldquo;on request&rdquo; are rented in for a session, subject to availability.</p>
     </div>
   </section>
 
@@ -317,14 +313,9 @@ document.addEventListener("securitypolicyviolation", function (e) {
         </div>
         <a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" class="reveal" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">@graysparkaudio &rarr;</a>
       </div>
-      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,45%),1fr));gap:12px;">
-        <sc-for list="{{ insta }}" as="i" hint-placeholder-count="4">
-          <div style="position:relative;aspect-ratio:1;border:1px solid var(--border);overflow:hidden;">
-            <image-slot id="{{ i.slot }}" shape="rect" fit="cover" placeholder="{{ i.hint }}" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
-          </div>
-        </sc-for>
-      </div>
-      <p style="margin:24px 0 0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">Static grid for now &mdash; swap for a live Instagram embed when the feed token is ready.</p>
+      <!-- Live feed goes here: paste the widget embed code (e.g. Behold or LightWidget) into #gs-insta-feed. -->
+      <div id="gs-insta-feed"></div>
+      <p style="margin:0;max-width:56ch;font-size:clamp(16px,1.2vw,18px);line-height:1.75;color:color-mix(in srgb, var(--fg) 86%, transparent);">Sessions, gear, students and the odd late-night jam &mdash; follow <a href="https://www.instagram.com/graysparkaudio/" target="_blank" rel="noopener" class="hover-underline" style="color:var(--accent);">@graysparkaudio</a> for what&rsquo;s happening in the rooms this week.</p>
     </div>
   </section>
 
@@ -391,6 +382,7 @@ document.addEventListener("securitypolicyviolation", function (e) {
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sage on ink&quot;,&quot;options&quot;:[&quot;Original (voltage yellow)&quot;,&quot;Clay on ink&quot;,&quot;Sage on ink&quot;,&quot;Clay on slate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
 class Component extends DCLogic {
+  state = { eqRoom: "all" };
   pad(i) { return String(i).padStart(2, "0"); }
 
   getData() {
@@ -424,28 +416,82 @@ class Component extends DCLogic {
         specs: ["Academy studio", "Production workstation", "Student sessions"] }
     ];
 
+    // New studio only (photos from the studio's Drive folder).
     const gallery = [
-      { img: "../assets/studio-a-live-room.jpg", hint: "Wide shot \u2014 Studio A", span: "span 2", row: "span 2" },
-      { img: "../assets/studio-engineer-desk.jpg", hint: "Console detail", span: "span 1", row: "span 1" },
-      { img: "../assets/studio-recording.jpg", hint: "Mics up for an acoustic take", span: "span 1", row: "span 1" },
-      { img: "../assets/studio-film.jpg", hint: "Percussion session in the live room", span: "span 1", row: "span 2" },
-      { img: "../assets/studio-gear-desk.jpg", hint: "Outboard rack", span: "span 1", row: "span 1" },
-      { img: "../assets/studio-b-room.jpg", hint: "Vocal booth", span: "span 1", row: "span 1" },
-      { img: "../assets/studio-ads.jpg", hint: "Session in progress", span: "span 2", row: "span 1" },
-      { img: "../assets/studio-mix-master.jpg", hint: "Monitors and the Atmos array", span: "span 1", row: "span 1" },
-      { img: "../assets/ai-about-room.jpg", hint: "The console and lounge", span: "span 1", row: "span 1" }
+      { img: "../assets/gallery-drums-booth.jpg", hint: "Tracking drums in the live room", span: "span 2", row: "span 2" },
+      { img: "../assets/gallery-class-a.jpg", hint: "A masterclass in Studio A", span: "span 1", row: "span 2" },
+      { img: "../assets/gallery-session-b.jpg", hint: "Students in a session", span: "span 1", row: "span 2" },
+      { img: "../assets/gallery-sitar-guitar.jpg", hint: "Sitar and acoustic guitar, tracked live", span: "span 2", row: "span 2" },
+      { img: "../assets/gallery-piano.jpg", hint: "The upright, mic'd up", span: "span 1", row: "span 2" },
+      { img: "../assets/gallery-drums-top.jpg", hint: "The kit from the drummer's seat", span: "span 1", row: "span 2" }
     ];
 
     const micTags = ["Large-diaphragm condensers", "Ribbons", "Dynamics", "Matched stereo pairs", "Neumann partner"];
 
+    // Full inventory from the studio's equipment list. `in` = room: quantity.
     const equipment = [
-      { name: "Monitoring", items: ["Neumann monitoring \u2014 Studio A", "Dolby Atmos 7.1.4 array", "Nearfield & midfield pairs", "Calibrated by Neumann"] },
-      { name: "Microphones", items: ["Large-diaphragm condensers", "Ribbon microphones", "Dynamic microphones", "Matched stereo pairs"] },
-      { name: "Preamps & channel strips", items: ["Analog preamps", "Channel strips", "Multi-channel front ends"] },
-      { name: "Outboard", items: ["Compressors & limiters", "EQs", "Reverbs & delays", "Mastering chain \u2014 Studio A"] },
-      { name: "Instruments & backline", items: ["Expansive backline", "Drum kits & percussion", "Keys & synths", "Indian classical instruments"] },
-      { name: "DAWs & software", items: ["Industry-standard DAWs", "Dolby Atmos renderer", "Post & restoration suites", "Scoring tools"] }
-    ].map((e, i) => ({ ...e, num: pad(i + 1) }));
+      { name: "Microphones", items: [
+        { name: "Neumann U 87 Ai", type: "Large-diaphragm condenser", in: { A: 1 }, link: "https://www.neumann.com/en-us/products/microphones/u-87-ai" },
+        { name: "AKG C414 XLS", type: "Large-diaphragm condenser", in: { A: 2, B: 2, C: 1 }, link: "https://www.akg.com/microphones/condenser-microphones/C414XLS.html" },
+        { name: "Neumann TLM 102", type: "Large-diaphragm condenser", in: { A: 1, B: 1 }, link: "https://www.neumann.com/en-in/products/microphones/tlm-102" },
+        { name: "t.bone RetroTube II", type: "Large-diaphragm tube condenser", in: { A: 1 }, link: "https://www.thomann.de/intl/the_tbone_retro_tube_ii.htm" },
+        { name: "Neumann KM 184", type: "Small-diaphragm condenser", in: { A: 2 }, link: "https://www.neumann.com/en-us/products/microphones/km-184-series-180" },
+        { name: "Sennheiser e 614", type: "Small-diaphragm condenser", in: { A: 2, B: 2 }, link: "https://www.sennheiser.com/en-in/catalog/products/microphones/e-614" },
+        { name: "Sennheiser MD 421", type: "Dynamic", in: { A: 2 }, link: "https://www.sennheiser.com/en-in/catalog/products/microphones/md-421-ii" },
+        { name: "Shure SM57", type: "Dynamic", in: { A: 2, B: 2 }, link: "https://www.shure.com/en-IN/products/microphones/sm57" },
+        { name: "Shure SM58", type: "Dynamic", in: { A: 2, B: 2, C: 1 }, link: "https://www.shure.com/en-IN/products/microphones/sm58" },
+        { name: "Sennheiser e 604", type: "Dynamic \u2014 drums", in: { A: 4 }, link: "https://www.sennheiser.com/en-in/catalog/products/microphones/e-604" },
+        { name: "Sennheiser e 602-II", type: "Dynamic \u2014 kick", in: { A: 1 }, link: "https://www.sennheiser.com/en-in/catalog/products/microphones/e-602-ii" },
+        { name: "Shure Beta 91A", type: "Boundary \u2014 kick", in: { A: 1 }, link: "https://www.shure.com/en-IN/products/microphones/beta_91a" },
+        { name: "t.bone RB500", type: "Ribbon", in: { A: 2 }, link: "https://www.thomann.de/intl/the_tbone_rb500.htm" },
+        { name: "t.bone BC500", type: "Broadcast", in: { A: 2, X: 1, Y: 1 }, link: "https://www.thomann.de/intl/the_t.bone_bc_500.htm" }
+      ] },
+      { name: "Outboard", items: [
+        { name: "Warm Audio WA76", type: "FET compressor (1176-style)", in: { A: 2 }, link: "https://warmaudio.com/wa76" },
+        { name: "Manley Vari-Mu", type: "Two-channel tube limiter / compressor", in: { A: 1 }, link: "https://www.manley.com/pro/mslchp" },
+        { name: "WesAudio Hyperion", type: "Analog EQ with digital recall", in: { A: 2 }, link: "https://wesaudio.com/product/_hyperion/" },
+        { name: "Warm Audio EQP-WA", type: "Tube EQ", in: { A: 2 }, link: "https://warmaudio.com/eqp-wa" }
+      ] },
+      { name: "Console, preamps & interfaces", items: [
+        { name: "SSL SiX", type: "Console", in: { A: 1 }, link: "https://solidstatelogic.com/products/six" },
+        { name: "Universal Audio 4-710d", type: "Four-channel preamp", in: { A: 1 }, link: "https://www.uaudio.com/products/4-710d" },
+        { name: "Rupert Neve 511", type: "Preamp", in: { A: 2 }, link: "https://rupertneve.com/products/511" },
+        { name: "Universal Audio Apollo x8", type: "Audio interface", in: { A: 1 }, link: "https://www.uaudio.com/products/apollo-x8" },
+        { name: "Avid HD I/O", type: "A/D converter", in: { A: 1 }, link: "" },
+        { name: "Prism Sound Titan", type: "Audio interface", in: { A: 1 }, link: "https://beta.prismsound.com/products/titan/" },
+        { name: "Focusrite Liquid Saffire 56", type: "Audio interface", in: { A: 1 }, link: "https://focusrite.com/products/liquid-saffire-56" },
+        { name: "Audient iD44", type: "Audio interface", in: { B: 1 }, link: "https://audient.com/products/audio-interfaces/id44/overview/" },
+        { name: "Focusrite Scarlett 18i20", type: "Audio interface", in: { C: 1 }, link: "" },
+        { name: "Audient iD14", type: "Audio interface", in: { X: 1 }, link: "https://audient.com/products/audio-interfaces/id14/overview/" },
+        { name: "Audient EVO 8", type: "Audio interface", in: { Y: 1 }, link: "" },
+        { name: "SSL 2 MkII", type: "Audio interface", in: { Z: 1 }, link: "https://solidstatelogic.com/products/ssl-2-mkii" }
+      ] },
+      { name: "Monitoring", items: [
+        { name: "Neumann KH 310", type: "Three-way nearfield", in: { A: 1 }, link: "https://www.neumann.com/en-us/products/monitors/kh-310-a" },
+        { name: "Neumann KH 150", type: "Nearfield \u2014 L / C / R", in: { A: 3 }, link: "https://www.neumann.com/en-us/products/monitors/kh-150" },
+        { name: "Neumann KH 120", type: "Nearfield \u2014 Atmos surrounds in A", in: { A: 8, B: 2, Y: 2 }, link: "https://www.neumann.com/en-us/products/monitors/kh-120-ii" },
+        { name: "Neumann KH 870 II", type: "Subwoofer", in: { A: 1 }, link: "https://www.neumann.com/en-us/products/monitors/kh-870-ii" },
+        { name: "Dynaudio M2", type: "Three-way midfield", in: { A: 2 }, link: "" },
+        { name: "Dynaudio LYD 7", type: "Nearfield", in: { C: 2 }, link: "https://dynaudio.com/professional-audio/lyd/lyd-7" },
+        { name: "Kali Audio LP-6", type: "Nearfield", in: { X: 2 }, link: "https://www.kaliaudio.com/lone-pine-studio-monitors" },
+        { name: "Yamaha HS5", type: "Nearfield", in: { Z: 2 }, link: "https://yamahamusicstore.in/professional-audio/yamaha-hs5" },
+        { name: "Alto HPA6", type: "Six-channel headphone amp", in: { A: 1, B: 1 }, link: "" },
+        { name: "Behringer P16", type: "Personal monitor mixer", in: { A: 2 }, link: "" }
+      ] },
+      { name: "Instruments & backline", items: [
+        { name: "B. Steiner upright piano", type: "Acoustic piano", in: { A: 1 }, link: "" },
+        { name: "Mapex Mars", type: "Drum kit", in: { A: 1 }, link: "" },
+        { name: "Boss Katana-100 Gen 3", type: "100W 1\u00d712 guitar combo", in: { A: 1 }, link: "" },
+        { name: "Vox AC15 VR", type: "Guitar combo \u2014 on request", in: { A: 1 }, link: "" },
+        { name: "Laney LV300H", type: "Guitar amp head \u2014 on request", in: { A: 1 }, link: "" },
+        { name: "Marshall MG100HDFX", type: "Guitar amp head \u2014 on request", in: { A: 1 }, link: "" },
+        { name: "Laney GH100L", type: "Valve amp head \u2014 on request", in: { A: 1 }, link: "" }
+      ] },
+      { name: "DAWs", items: [
+        { name: "Avid Pro Tools", type: "DAW", in: { B: 1 }, link: "https://www.avid.com/pro-tools" },
+        { name: "Ableton Live 12", type: "DAW", in: { B: 1 }, link: "https://www.ableton.com/en/live/" }
+      ] }
+    ];
 
     const T = [
       { n: "01", tag: "Front of house", title: "Reception and lounge.", body: "Artists, producers and clients share the same first room \u2014 coffee, couches and a door straight onto the floor.", img: "../assets/studio-control-room.jpg", imgAlt: "The Gray Spark control room seen on entry" },
@@ -468,11 +514,26 @@ class Component extends DCLogic {
       { slot: "gs-ig-4", hint: "Instagram post 04" }
     ];
 
-    return { facts, rooms, tour, gallery, micTags, equipment, insta };
+    return { facts, rooms, tour, gallery, equipment, insta };
   }
 
   renderVals() {
-    return Object.assign({}, this.getData(), {
+    const data = this.getData();
+    const room = (this.state && this.state.eqRoom) || "all";
+    const ROOMS = ["A", "B", "C", "X", "Y", "Z"];
+    const eqTabs = [{ key: "all", label: "All rooms" }].concat(ROOMS.map((r) => ({ key: r, label: "Studio " + r })))
+      .map((t) => ({ ...t, on: t.key === room ? "true" : "false" }));
+    const eqShown = data.equipment.map((c) => {
+      const items = c.items
+        .filter((it) => room === "all" || it.in[room])
+        .map((it) => ({ ...it, href: it.link || "#", linkStyle: it.link ? "" : "visibility:hidden", tab: it.link ? "0" : "-1", where: room === "all"
+          ? Object.keys(it.in).map((r) => "Studio " + r + (it.in[r] > 1 ? " \u00d7" + it.in[r] : "")).join(" \u00b7 ")
+          : (it.in[room] > 1 ? "\u00d7" + it.in[room] : "\u00d71") }));
+      return { name: c.name, items, count: items.length + (items.length === 1 ? " item" : " items") };
+    }).filter((c) => c.items.length);
+    return Object.assign({}, data, {
+      eqTabs, eqShown,
+      pickRoom: (e) => this.setState({ eqRoom: e.currentTarget.getAttribute("data-room") }),
       toggleSound: (e) => { e.stopPropagation(); this._toggleSound(e.currentTarget.getAttribute("data-sec")); },
       playTour: () => this._playTour()
     });
@@ -716,6 +777,35 @@ class Component extends DCLogic {
     Object.entries(p).forEach(([k, v]) => root.style.setProperty(k, v));
   }
 }
+</script>
+<script>
+// Hero carousel (same as the Studio page): next photo every 5.5s, loading each one just before it
+// shows; skips while the hero is off screen or the tab is hidden. It always
+// looks the carousel up fresh, so it keeps working after the page re-renders.
+(function () {
+  var DELAY = 5500;
+  function prime(img) { var s = img && img.getAttribute("data-hc-src"); if (s) { img.src = s; img.removeAttribute("data-hc-src"); } }
+  function tick() {
+    var box = document.querySelector(".hero-carousel");
+    if (!box || document.hidden) return;
+    var r = box.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight || !r.height) return;
+    var all = [].slice.call(box.querySelectorAll(".hc-slide")); if (all.length < 2) return;
+    var i = all.findIndex(function (s) { return s.classList.contains("is-on"); }); if (i < 0) i = 0;
+    var next = all[(i + 1) % all.length], after = all[(i + 2) % all.length];
+    prime(next);
+    var show = function () {
+      all.forEach(function (s) { s.classList.remove("is-on"); });
+      void next.offsetWidth;            // restart the zoom animation
+      next.classList.add("is-on");
+      prime(after);                     // fetch the one after while this one shows
+    };
+    if (next.complete && next.naturalWidth) show(); else next.addEventListener("load", show, { once: true });
+  }
+  // fetch the second photo early so the first change is instant
+  setTimeout(function () { var b = document.querySelector(".hero-carousel"); if (b) prime(b.querySelectorAll(".hc-slide")[1]); }, 1500);
+  setInterval(tick, DELAY);
+})();
 </script>
 </body>
 </html>

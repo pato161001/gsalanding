@@ -126,6 +126,10 @@ document.addEventListener("securitypolicyviolation", function (e) {
     .two-col{ grid-template-columns:1fr !important; }
     .foot-grid{ grid-template-columns:1fr 1fr !important; }
   }
+  /* PR hero: award photo on the right, fading into black behind the headline */
+  .pr-hero-img { position:absolute; top:0; right:0; height:100%; width:min(100%, max(64%, 880px)); object-fit:cover; object-position:50% 42%; }
+  .pr-hero-fade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, #000 0%, #000 calc(100% - min(100%, max(64%, 880px))), rgba(0,0,0,.55) calc(100% - min(100%, max(64%, 880px)) + 240px), rgba(0,0,0,0) 78%); }
+  @media (max-width:900px) { .pr-hero-img { width:100%; object-position:62% 40%; } .pr-hero-fade { background:linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,.85) 100%); } }
 </style>
 </helmet>
 
@@ -166,14 +170,12 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
   <!-- PAGE HERO -->
   <section class="hero" id="top" style="position:relative;height:100svh;min-height:760px;overflow:hidden;">
-    <img src="../assets/pr-hero.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <img class="pr-hero-img" src="../assets/pr-hero-award.jpg" alt="" aria-hidden="true">
+    <div class="pr-hero-fade" aria-hidden="true"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(255,180,60,.32), rgba(120,60,10,.5));"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
 
-    <div class="gs-fadein" style="position:absolute;top:96px;left:24px;z-index:10;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);background:rgba(10,10,10,.55);padding:10px 14px;backdrop-filter:blur(4px);">
-      <a href="../index.html">Home</a><span style="color:rgba(255,255,255,.45);">/</span><span style="color:#fff;">PR &amp; Awards</span>
-    </div>
 
     <div class="hero-body" style="position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 24px 28px;max-width:1440px;margin:0 auto;">
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">Press and awards.</h1>

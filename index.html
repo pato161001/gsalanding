@@ -45,6 +45,14 @@ document.addEventListener("securitypolicyviolation", function (e) {
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--accent, #f46530); }
 
+  /* hero buttons: Book a session is the main call to action */
+  .hero-cta { display:inline-flex; align-items:center; gap:14px; background:var(--accent); color:var(--accent-fg); font-family:var(--display); font-size:clamp(20px,1.7vw,26px); font-weight:400; text-transform:uppercase; letter-spacing:.02em; line-height:1; padding:20px 32px; box-shadow:0 14px 40px -12px color-mix(in srgb, var(--accent) 70%, transparent); transition:filter .25s, transform .25s, box-shadow .25s; }
+  .hero-cta:hover { color:var(--accent-fg); filter:brightness(1.1); transform:translateY(-2px); box-shadow:0 18px 48px -12px color-mix(in srgb, var(--accent) 85%, transparent); }
+  .hero-cta-arrow { display:inline-block; transition:transform .25s; }
+  .hero-cta:hover .hero-cta-arrow { transform:translateX(5px); }
+  .hero-cta2 { display:inline-flex; align-items:center; border:1px solid rgba(255,255,255,.45); color:#fff; font-family:var(--display); font-size:clamp(18px,1.4vw,22px); text-transform:uppercase; letter-spacing:.03em; line-height:1; padding:20px 28px; transition:background .3s,border-color .3s,color .3s; }
+  .hero-cta2:hover { background:#fff; border-color:#fff; color:#0a0a0a; }
+  @media (max-width:700px) { .hero-cta { font-size:20px; padding:17px 24px; } .hero-cta2 { font-size:18px; padding:17px 22px; } }
   .gs-rec-dot { animation: gs-rec 1.6s ease-in-out infinite; }
   .gs-sweep { animation: gs-sweep 10s ease-in-out infinite; }
   .gs-flicker { animation: gs-flicker 4s ease-in-out infinite; }
@@ -226,8 +234,8 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
       <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;">
         <p class="gs-fadein" style="max-width: 46ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.65; color: rgba(255,255,255,.78); margin: 0; text-wrap: pretty;">Collaborate with award-winning engineers, producers and composers. Access pro gear across six studio spaces, backed by 15+ years in the music industry. Everything you need to make great music — under one roof.</p>
         <div class="gs-fadein" style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="contact/index.html" style="display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;padding:16px 24px;" style-hover="filter:brightness(1.12)">Book a session →</a>
-          <a href="#portfolio" style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.4);color:#fff;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.22em;padding:16px 24px;transition:background .3s,border-color .3s,color .3s;" style-hover="background:#fff;border-color:#fff;color:#0a0a0a">Hear the work</a>
+          <a href="contact/index.html" class="hero-cta">Book a session <span class="hero-cta-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#portfolio" class="hero-cta2">Hear the work</a>
         </div>
       </div>
     </div>
@@ -329,7 +337,6 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
       <div class="yellow-tint vignette" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;"></div>
       <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,.1) 30%, rgba(10,10,10,.2) 60%, rgba(10,10,10,.92) 100%);"></div>
       <div class="hide-mobile" style="position:absolute;top:96px;left:24px;z-index:20;">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 8px;">Portfolio</p>
         <p style="font-family:var(--display);font-size:clamp(17px,1.5vw,21px);color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;">scroll to see more<span class="gs-hint-arrow down" aria-hidden="true">↓</span></p>
       </div>
       <button class="gs-sound reel-sound" type="button" data-sec="portfolio" onClick="{{ toggleSound }}" aria-label="Unmute" title="Unmute" style="position:absolute;top:84px;right:24px;z-index:30;"><svg class="ico-off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="ico-on" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
@@ -411,10 +418,6 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
 
     <!-- GOOGLE REVIEW CARDS -->
     <div style="margin-top:56px;padding-bottom:96px;">
-      <div style="max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;gap:24px;flex-wrap:wrap;">
-        <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted2);margin:0;">verbatim from our Google listing</p>
-        <p class="hover-hint" style="font-family:var(--display);font-size:clamp(17px,1.5vw,21px);color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;">hover to pause<span class="gs-hint-arrow right" aria-hidden="true">→</span></p>
-      </div>
       <div class="marquee-wrap" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);overflow:hidden;">
         <ul class="marquee" style="display:flex;width:max-content;gap:20px;padding-right:20px;margin:0;list-style:none;padding-left:0;">
           <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="8">
@@ -607,10 +610,10 @@ class Component extends DCLogic {
         img: "assets/studio-engineer-desk.jpg", imgAlt: "Engineer at the mixing desk in a Gray Spark control room",
         body: "From recording and music production to mixing, mastering and sound design, Gray Spark Audio brings together the people, spaces and expertise to take your project from idea to finished work. We work with artists, filmmakers and brands, with experienced engineers, producers and composers guiding every project. Our studios also support Dolby Atmos 7.1.4, 7.1 and 5.1 mixing for immersive, platform-ready audio." },
       { name: "Audio for Advertising", href: "studio/index.html#ads", tags: ["Jingles", "MOGOs", "Brand anthems"],
-        img: "assets/music-ads-session.jpg", imgAlt: "Vocalist tracking to picture in a Gray Spark booth",
+        img: "assets/ad-music-collage.jpg", imgAlt: "Campaigns we have scored \u2014 Kia, SBI, ICC Champions Trophy and more",
         body: "We create custom, brand-aligned music and sound design that gives every campaign its own identity. From catchy jingles and MOGOs (musical logos) to full-fledged brand anthems, we craft music that connects with audiences and strengthens brand recall. Our work includes campaigns for ICC Champions Trophy, KIA, Samsung and SBI, amongst others." },
       { name: "Audio Production for Content Houses", href: "ai-audio/index.html", tags: ["Audiobooks", "Podcasts", "Microdramas", "Audio tours"],
-        img: "assets/ai-audio-session.jpg", imgAlt: "Team reviewing a session on the DAW in a Gray Spark control room",
+        img: "assets/ai-service-daw.jpg", imgAlt: "Voice, sound design and music tracks laid out in a multitrack session",
         body: "We work with content houses to produce high volumes of audio at scale, combining AI with our creative and production expertise. From audiobooks and podcasts to microdramas and audio tours, we streamline voice production, music and sound design while maintaining the quality, consistency and creative direction each project demands." },
       { name: "Acoustic Consultancy", href: "contact/index.html", tags: ["Studios", "Live venues", "Theaters", "A/V setups"],
         img: "assets/acoustic-consultancy.jpg", imgAlt: "Acoustically treated control room with timber diffusers and stone walls",

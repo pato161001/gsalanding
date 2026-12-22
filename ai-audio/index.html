@@ -119,7 +119,7 @@ document.addEventListener("securitypolicyviolation", function (e) {
   .ai-work-name { margin:0; font-family:var(--display); text-transform:uppercase; font-size:clamp(26px,2.6vw,38px); line-height:1; }
   .ai-work-meta { margin:0; font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.22em; color:var(--muted2); }
   .ai-work-blurb { margin:4px 0 8px; font-size:14.5px; line-height:1.7; color:color-mix(in srgb, var(--fg) 84%, transparent); }
-  .ai-ask { align-self:flex-start; margin-top:auto; padding:13px 18px; border:1px solid var(--accent); color:var(--accent); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; transition:background .25s,color .25s; }
+  .ai-ask { display:inline-flex; align-self:flex-start; padding:15px 22px; border:1px solid var(--accent); color:var(--accent); font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; transition:background .25s,color .25s; }
   .ai-ask:hover { background:var(--accent); color:var(--accent-fg); }
   .ai-tracks { display:flex; flex-direction:column; border-top:1px solid var(--border); }
   .ai-track { display:grid; grid-template-columns:auto minmax(0,9.5em) minmax(0,1fr) auto; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid color-mix(in srgb, var(--border) 60%, transparent); }
@@ -226,6 +226,40 @@ document.addEventListener("securitypolicyviolation", function (e) {
     .hide-mobile{ display:none !important; }
     .two-col{ grid-template-columns:1fr !important; }
     .foot-grid{ grid-template-columns:1fr 1fr !important; }
+  }
+  /* What we produce: sticky full-screen scroll-through (desktop), stacked cards (phone) */
+  .wp-sec { padding-bottom:0 !important; padding-left:0 !important; padding-right:0 !important; }
+  .wp-sec > .ai-wrap { padding-left:24px; padding-right:24px; }
+  .wp-reel { position:relative; margin-top:56px; }
+  .wp-ch { position:relative; }
+  .wp-bg { display:none; }
+  .wp-inner { display:flex; flex-direction:column-reverse; gap:22px; padding:0 24px 56px; }
+  .wp-media img { display:block; width:100%; height:auto; border:1px solid var(--border); }
+  .wp-count { margin:0; font-family:var(--mono); font-size:11px; letter-spacing:.24em; color:var(--accent); }
+  .wp-name { margin:10px 0 0; font-family:var(--display); text-transform:uppercase; font-size:clamp(40px,5vw,84px); line-height:.92; letter-spacing:-.01em; }
+  .wp-meta { margin:14px 0 0; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted2); }
+  .wp-blurb { margin:18px 0 22px; max-width:44ch; font-size:clamp(16px,1.2vw,18px); line-height:1.7; color:color-mix(in srgb, var(--fg) 88%, transparent); text-wrap:pretty; }
+  .wp-rail { display:none; }
+  @media (min-width:901px) {
+    .wp-reel { height:calc(4 * 100vh); }
+    .wp-stage { position:sticky; top:0; height:100vh; overflow:hidden; background:#000; border-top:1px solid var(--border); }
+    .wp-ch { position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .7s ease; }
+    .wp-ch:first-child { opacity:1; }
+    .wp-bg { display:block; position:absolute; inset:-60px; background-size:cover; background-position:center; filter:blur(38px) brightness(.3) saturate(1.15); }
+    .wp-inner { position:relative; box-sizing:border-box; height:100%; max-width:min(1440px, calc(100% - 128px)); margin:0 auto; padding:96px 24px 96px; display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr); gap:clamp(32px,4vw,72px); align-items:center; }
+    .wp-media img { max-height:calc(100vh - 230px); width:auto; max-width:100%; margin-left:auto; box-shadow:0 30px 90px -24px rgba(0,0,0,.85); border-color:rgba(255,255,255,.14); }
+    .wp-copy .ai-tracks { max-width:560px; }
+    .wp-rail { display:flex; position:absolute; left:50%; transform:translateX(-50%); bottom:28px; width:min(1440px, calc(100% - 128px)); box-sizing:border-box; padding:0 24px; gap:16px; z-index:5; }
+    .wp-go { flex:1; display:flex; flex-direction:column; gap:10px; align-items:flex-start; background:none; border:0; padding:0; cursor:pointer; color:rgba(255,255,255,.45); font-family:var(--mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; transition:color .3s; }
+    .wp-go:hover, .wp-go[aria-current="true"] { color:var(--fg); }
+    .wp-go-bar { position:relative; display:block; width:100%; height:2px; background:rgba(255,255,255,.18); overflow:hidden; }
+    .wp-go-bar > span { position:absolute; inset:0; width:0; background:var(--accent); }
+  }
+  @media (min-width:901px) and (max-height:760px) {
+    .wp-inner { padding-top:84px; padding-bottom:76px; }
+    .wp-name { font-size:clamp(36px,4vw,60px); }
+    .wp-blurb { margin:12px 0 14px; }
+    .wp-copy .ai-track { padding:7px 0; }
   }
 </style>
 <script>
@@ -358,25 +392,36 @@ document.addEventListener("securitypolicyviolation", function (e) {
     </div>
   </section>
 
-  <!-- WHAT WE PRODUCE -->
-  <section id="samples" class="ai-sec">
+  <!-- WHAT WE PRODUCE: full-width scroll-through, like the home page portfolio -->
+  <section id="samples" class="ai-sec wp-sec">
     <div class="ai-wrap">
-      <div data-reveal class="ai-head">
+      <div data-reveal class="ai-head" style="margin-bottom:0;">
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">What we produce.</h2>
         <p class="reveal" style="margin:22px 0 0;max-width:58ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15.5px;text-wrap:pretty;">Four formats we produce every week. Ask us for samples of any of them.</p>
       </div>
-      <div data-reveal data-stagger class="ai-port">
+    </div>
+    <div class="wp-reel">
+      <div class="wp-stage">
         <sc-for list="{{ samples }}" as="s" hint-placeholder-count="4">
-          <article class="ai-work">
-            <div class="ai-work-img"><img src="{{ s.cover }}" alt="" loading="lazy" decoding="async"><span class="ai-work-tag">{{ s.count }}</span></div>
-            <div class="ai-work-body">
-              <p class="ai-work-name">{{ s.name }}</p>
-              <p class="ai-work-meta">{{ s.meta }}</p>
-              <p class="ai-work-blurb">{{ s.blurb }}</p>
-              <a href="#pilot" class="ai-ask">Ask for samples &rarr;</a>
+          <div class="wp-ch" data-wp-ch="">
+            <div class="wp-bg" aria-hidden="true" style="{{ s.bgStyle }}"></div>
+            <div class="wp-inner">
+              <div class="wp-copy">
+                <p class="wp-count">{{ s.num }}</p>
+                <h3 class="wp-name">{{ s.name }}</h3>
+                <p class="wp-meta">{{ s.meta }}</p>
+                <p class="wp-blurb">{{ s.blurb }}</p>
+                <a href="#pilot" class="ai-ask">Ask for samples &rarr;</a>
+              </div>
+              <div class="wp-media"><img src="{{ s.cover }}" alt="{{ s.alt }}" loading="lazy" decoding="async"></div>
             </div>
-          </article>
+          </div>
         </sc-for>
+        <div class="wp-rail" aria-label="Formats">
+          <sc-for list="{{ samples }}" as="s" hint-placeholder-count="4">
+            <button type="button" class="wp-go" data-wp-go="{{ s.idx }}"><span class="wp-go-label">{{ s.name }}</span><span class="wp-go-bar"><span></span></span></button>
+          </sc-for>
+        </div>
       </div>
     </div>
   </section>
@@ -694,12 +739,12 @@ class Component extends DCLogic {
 
     // ---- new sections (AI Audio restructure) ----
     const PORT = {
-      "Audiobooks": { cover: "../assets/ai-cover/audiobooks.jpg", blurb: "Full-length narration, chaptered, proofed and mastered to platform spec." },
-      "Audio Tours": { cover: "../assets/ai-cover/tours.jpg", blurb: "Location-based narration that walks listeners through a city, one stop at a time." },
-      "Game Sound": { cover: "../assets/ai-cover/game.jpg", blurb: "Character voices, effects and music built to sit inside the game." },
-      "Microdramas": { cover: "../assets/ai-cover/microdramas.jpg", blurb: "Episodic fiction with directed voices, designed sound and a theme that carries the season." }
+      "Audiobooks": { cover: "../assets/ai-produce-audiobooks.jpg", alt: "Book covers from audiobook titles we have produced", blurb: "Full-length narration, chaptered, proofed and mastered to platform spec." },
+      "Audio Tours": { cover: "../assets/ai-produce-tours.jpg", alt: "Dex audio tours \u2014 Eiffel Tower, British Museum, Statue of Liberty and more", blurb: "Location-based narration that walks listeners through a city, one stop at a time." },
+      "Game Sound": { cover: "../assets/ai-produce-game.jpg", alt: "A gamer in headphones in front of a game screen", blurb: "Character voices, effects and music built to sit inside the game." },
+      "Microdramas": { cover: "../assets/ai-produce-microdramas.jpg", alt: "A microdrama app on a phone", blurb: "Episodic fiction with directed voices, designed sound and a theme that carries the season." }
     };
-    samples.forEach((s) => { Object.assign(s, PORT[s.name] || {}); s.count = s.tracks ? (s.tracks.length + (s.tracks.length === 1 ? " sample" : " samples")) : "Samples on request"; });
+    samples.forEach((s, i) => { Object.assign(s, PORT[s.name] || {}); s.idx = String(i); s.num = pad(i + 1) + " / " + pad(samples.length); s.bgStyle = "background-image:url('" + s.cover + "');"; s.count = s.tracks ? (s.tracks.length + (s.tracks.length === 1 ? " sample" : " samples")) : "Samples on request"; });
 
     const clients = ["ElevenLabs", "Dex", "Penguin Random House", "Headout", "PhonePe", "Adani", "Melobird"];
     // Reviews: fill in quote + who when the client sends them; until then the card shows as pending.
@@ -862,6 +907,65 @@ class Component extends DCLogic {
 (function(){var I={"mic": "<svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4.5M8.5 21.5h7\"/></svg>", "wave": "<svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M2 12h2M6 8v8M9 5v14M12 9v6M15 3v18M18 7v10M21 11v2\"/></svg>", "note": "<svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/></svg>"};
 function put(){document.querySelectorAll(".ai-step3-icon").forEach(function(e){var k=e.textContent.trim();if(I[k]){e.innerHTML=I[k];}});}
 new MutationObserver(function(){put();}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",put);put();})();
+</script>
+<script>
+// What we produce: on desktop the section is a sticky stage; scrolling through
+// it shows one format at a time (like the home page portfolio). The rail at the
+// bottom shows progress and jumps to a format. Looks the DOM up fresh each time,
+// so it keeps working after the page re-renders.
+(function () {
+  var MQ = window.matchMedia("(min-width: 901px)");
+  var raf = 0;
+  function geo(reel) {
+    var total = reel.offsetHeight - window.innerHeight;
+    var top = reel.getBoundingClientRect().top + window.scrollY;
+    return { total: total, top: top };
+  }
+  function update() {
+    raf = 0;
+    var reel = document.querySelector(".wp-reel");
+    if (!reel) return;
+    var chs = reel.querySelectorAll("[data-wp-ch]");
+    var gos = reel.querySelectorAll("[data-wp-go]");
+    var n = chs.length;
+    if (!n) return;
+    if (!MQ.matches) {
+      reel.style.height = "";
+      [].forEach.call(chs, function (c) { c.style.opacity = ""; c.style.pointerEvents = ""; });
+      return;
+    }
+    var want = (n * 100) + "vh";
+    if (reel.style.height !== want) reel.style.height = want;
+    var g = geo(reel);
+    var p = g.total > 0 ? Math.min(Math.max(window.scrollY - g.top, 0), g.total) / g.total : 0;
+    var active = Math.min(n - 1, Math.floor(p * n * 0.999));
+    [].forEach.call(chs, function (c, i) {
+      var on = i === active;
+      if (c.style.opacity !== (on ? "1" : "0")) c.style.opacity = on ? "1" : "0";
+      c.style.pointerEvents = on ? "auto" : "none";
+    });
+    [].forEach.call(gos, function (b, i) {
+      b.setAttribute("aria-current", i === active ? "true" : "false");
+      var bar = b.querySelector(".wp-go-bar > span");
+      if (bar) bar.style.width = (i < active ? 100 : i === active ? Math.min(100, Math.max(0, (p * n - i) * 100)) : 0) + "%";
+    });
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(update); }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  MQ.addEventListener ? MQ.addEventListener("change", queue) : MQ.addListener(queue);
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-wp-go]");
+    if (!b) return;
+    var reel = document.querySelector(".wp-reel");
+    var n = reel ? reel.querySelectorAll("[data-wp-ch]").length : 0;
+    if (!n) return;
+    var g = geo(reel), i = +b.getAttribute("data-wp-go");
+    window.scrollTo({ top: g.top + (g.total / n) * (i + 0.15), behavior: "smooth" });
+  });
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  queue();
+})();
 </script>
 </body>
 </html>
