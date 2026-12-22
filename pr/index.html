@@ -56,6 +56,59 @@ document.addEventListener("securitypolicyviolation", function (e) {
   [data-stagger].is-in > *:nth-child(3){ animation-delay:160ms; }
   .hover-underline { position:relative; }
   .nav-links a { transition: color .25s; }
+  /* PR: clipping cards and winners' photos */
+  .pr-sub { margin:0 0 22px; padding:0 0 18px; font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.24em; color:var(--fg); border-bottom:1px solid var(--border); }
+  .pr-sub span { color:var(--muted2); }
+  .pr-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr)); gap:18px; }
+  .pr-card { display:flex; flex-direction:column; border:1px solid var(--border); background:var(--surface); color:var(--fg); transition:border-color .3s, transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s; }
+  .pr-card:hover { border-color:color-mix(in srgb, var(--accent) 60%, transparent); transform:translateY(-6px) rotate(-.4deg); box-shadow:0 26px 60px -26px rgba(0,0,0,.8); }
+  .pr-clip { position:relative; aspect-ratio:4/5; overflow:hidden; background:#fff; border-bottom:1px solid var(--border); }
+  .pr-clip img { width:100%; height:100%; object-fit:cover; object-position:top center; display:block; filter:saturate(.92); transition:transform .6s cubic-bezier(.16,1,.3,1), filter .4s; }
+  .pr-card:hover .pr-clip img { transform:scale(1.04); filter:none; }
+  .pr-clip::after { content:""; position:absolute; inset:auto 0 0 0; height:28%; background:linear-gradient(0deg, rgba(0,0,0,.35), transparent); pointer-events:none; }
+  .pr-body { padding:16px 16px 18px; display:flex; flex-direction:column; gap:8px; }
+  .pr-outlet { margin:0; font-family:var(--mono); font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.22em; color:var(--accent); }
+  .pr-head { margin:0; font-family:var(--display); text-transform:uppercase; font-size:17px; line-height:1.12; }
+  .aw-photos { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .aw-photo { position:relative; margin:0; aspect-ratio:4/5; overflow:hidden; border:1px solid var(--border); background:#000; }
+  .aw-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.16,1,.3,1); }
+  .aw-photo:hover img { transform:scale(1.05); }
+  .aw-photo figcaption { position:absolute; inset:auto 0 0 0; padding:60px 18px 18px; display:flex; flex-direction:column; gap:4px; background:linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 55%, transparent 100%); }
+  .aw-ph-year { font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; }
+  .aw-ph-name { font-family:var(--display); font-size:22px; line-height:1; text-transform:uppercase; color:#fff; }
+  .aw-ph-for { font-size:12.5px; line-height:1.45; color:rgba(255,255,255,.82); }
+  @media (max-width:1100px) { .aw-photos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px) {
+    .pr-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .pr-body { padding:10px 10px 12px; }
+    .pr-head { font-size:13.5px; }
+    .pr-outlet { font-size:8px; letter-spacing:.14em; }
+    .aw-photos { gap:10px; }
+    .aw-photo figcaption { padding:40px 10px 10px; }
+    .aw-ph-name { font-size:16px; }
+    .aw-ph-for { font-size:11px; }
+  }
+  /* PR: award cards */
+  .aw-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 48px; margin-bottom:48px; }
+  .aw-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .aw-card { position:relative; display:flex; flex-direction:column; gap:14px; padding:30px 26px 28px; border:1px solid var(--border); background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, var(--bg)) 0%, var(--bg) 46%); transition:border-color .35s, transform .45s cubic-bezier(.16,1,.3,1); }
+  .aw-card:hover { border-color:color-mix(in srgb, var(--accent) 60%, transparent); transform:translateY(-4px); }
+  .aw-top { display:flex; align-items:flex-start; justify-content:space-between; }
+  .aw-icon { color:var(--accent); }
+  .aw-year { font-family:var(--display); font-size:clamp(44px,4.4vw,64px); line-height:.85; color:var(--accent); }
+  .aw-name { margin:18px 0 0; font-family:var(--display); text-transform:uppercase; font-size:clamp(24px,2.2vw,30px); line-height:1; }
+  .aw-for { margin:0; font-size:14.5px; line-height:1.6; color:color-mix(in srgb, var(--fg) 86%, transparent); text-wrap:pretty; }
+  .aw-for .aw-label { display:block; margin-bottom:4px; font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.24em; color:var(--muted); }
+  .aw-who { margin-top:auto; padding-top:18px; border-top:1px solid var(--border); }
+  @media (max-width:1100px) { .aw-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px) { .aw-grid { grid-template-columns:minmax(0,1fr); } }
+  /* hint lines ("scroll to see more ↓"): display type, accent colour, moving arrow */
+  .gs-hint-arrow { display:inline-block; margin-left:.3em; }
+  .gs-hint-arrow.down { animation: gs-hint-down 1.6s ease-in-out infinite; }
+  .gs-hint-arrow.right { animation: gs-hint-right 1.6s ease-in-out infinite; }
+  @keyframes gs-hint-down { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+  @keyframes gs-hint-right { 0%,100% { transform:translateX(0); } 50% { transform:translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .gs-hint-arrow { animation:none !important; } }
   .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
   .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
   .nav-links a:hover { color: var(--fg); }
@@ -80,17 +133,14 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
-    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#25D366;border:1px solid #25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.08);transform:scale(1.06);">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.1 1.7-.1.6-.3 1-.8 1.2-1.4.1-.3.1-.6 0-.9l-.5-.4z"></path></svg>
     </a>
-    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;border:1px solid #fff;color:#000;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(.92);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
     </a>
-    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);border:1px solid var(--accent);color:var(--accent-fg);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.1);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-    </a>
-    <a data-label="Email" href="mailto:nikitab@gray-spark.com" aria-label="Email" title="nikitab@gray-spark.com" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m3 7 9 6 9-6"></path></svg>
     </a>
   </nav>
 
@@ -103,25 +153,20 @@ document.addEventListener("securitypolicyviolation", function (e) {
       <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline">AI Audio</a>
-        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
         <a href="../facility/index.html" class="hover-underline">Facility</a>
         <a href="../blog/index.html" class="hover-underline">Blog</a>
         <a href="../pr/index.html" class="hover-underline" style="color:var(--accent);">PR</a>
         <a href="../contact/index.html" class="hover-underline">Contact</a>
+        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
       </nav>
-      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
+      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:13px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
 
   <!-- PAGE HERO -->
   <section class="hero" id="top" style="position:relative;height:100svh;min-height:760px;overflow:hidden;">
-    <img src="../assets/studio-session-review.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-    <div data-videofade="" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#000;">
-      <div data-videohost="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,178vh,1352px);height:max(100vh,760px,56.25vw);">
-        <div style="width:100%;height:100%;"></div>
-      </div>
-    </div>
+    <img src="../assets/pr-hero.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(255,180,60,.32), rgba(120,60,10,.5));"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
     <div class="gs-sweep" aria-hidden="true" style="position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,180,0,.18) 45%, rgba(255,80,0,.12) 55%, transparent 70%);filter:blur(30px);transform-origin:center;"></div>
@@ -139,36 +184,55 @@ document.addEventListener("securitypolicyviolation", function (e) {
     </div>
   </section>
 
-  <!-- MIGRATION NOTICE -->
-  <section style="padding:32px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;">
-      <p style="margin:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted2);max-width:64ch;line-height:2;">Layout ready &mdash; real mentions, dates and awards still to be brought across from the Academy&rsquo;s existing PR page.</p>
-      <a href="https://academy.gray-spark.com/pr-mentions-and-acolades/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 20px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">View the current page &rarr;</a>
-    </div>
-  </section>
-
   <!-- AWARDS -->
   <section id="awards" style="padding:88px 24px;border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;">
-      <div data-reveal style="margin-bottom:48px;">
+      <div data-reveal class="aw-head">
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">Awards.</h2>
+        <p class="reveal" style="margin:0;max-width:56ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:15px;text-wrap:pretty;">Our engineers have won at the Indian Recording Arts Academy Awards (IRAA) &mdash; since 2006, India&rsquo;s only process-driven awards for the craft of recording, mixing and music production.</p>
       </div>
-      <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1px;padding:1px;">
-        <sc-for list="{{ awards }}" as="a" hint-placeholder-count="3">
-          <div style="background:var(--bg);outline:1px solid var(--border);padding:36px 30px;display:flex;flex-direction:column;gap:16px;min-height:260px;">
-            <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1.05;">{{ a.name }}</p>
-            <div style="height:1px;width:48px;background:var(--accent);"></div>
-            <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ a.body }}</p>
-            <p style="margin:auto 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ a.meta }}</p>
+      <div data-reveal data-stagger class="aw-grid">
+        <sc-for list="{{ awards }}" as="a" hint-placeholder-count="4">
+          <div class="aw-card">
+            <div class="aw-top">
+              <svg class="aw-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/></svg>
+              <span class="aw-year">{{ a.year }}</span>
+            </div>
+            <p class="aw-name">IRAA Award</p>
+            <p class="aw-for"><span class="aw-label">For</span>{{ a.what }}</p>
+            <div class="aw-who">
+              <p style="margin:0;font-size:15px;line-height:1.5;color:var(--fg);font-weight:500;">{{ a.who }}</p>
+              <p style="margin:6px 0 0;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.22em;color:var(--muted2);">{{ a.role }}</p>
+            </div>
           </div>
         </sc-for>
       </div>
+      <h3 class="pr-sub" style="margin-top:72px;">Our IRAA winners</h3>
+      <div class="aw-photos">
+        <figure class="aw-photo">
+          <img src="../assets/press/ronak.jpg" alt="Ronak Runwal" loading="lazy" decoding="async">
+          <figcaption><span class="aw-ph-year">IRAA 2024</span><span class="aw-ph-name">Ronak Runwal</span><span class="aw-ph-for">Independent Song Recording, Mixing &amp; Mastering</span></figcaption>
+        </figure>
+        <figure class="aw-photo">
+          <img src="../assets/press/03.jpg" alt="Nitin Muralikrishna" loading="lazy" decoding="async">
+          <figcaption><span class="aw-ph-year">IRAA 2020</span><span class="aw-ph-name">Nitin Muralikrishna</span><span class="aw-ph-for">Independent Song Recording &amp; Mixing</span></figcaption>
+        </figure>
+        <figure class="aw-photo">
+          <img src="../assets/press/02.jpg" alt="Malay Vadalkar" loading="lazy" decoding="async">
+          <figcaption><span class="aw-ph-year">IRAA 2018</span><span class="aw-ph-name">Malay Vadalkar</span><span class="aw-ph-for">Independent Song Recording &amp; Mixing</span></figcaption>
+        </figure>
+        <figure class="aw-photo">
+          <img src="../assets/press/05.jpg" alt="Harshad Sathe" loading="lazy" decoding="async">
+          <figcaption><span class="aw-ph-year">IRAA 2017</span><span class="aw-ph-name">Harshad Sathe</span><span class="aw-ph-for">Independent Song Recording &amp; Mixing</span></figcaption>
+        </figure>
+      </div>
+      <a href="https://iraa.in/Winner.aspx" target="_blank" rel="noopener" class="hover-underline" style="display:inline-flex;margin-top:28px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);">See the IRAA winners list &nearr;</a>
     </div>
   </section>
 
   <!-- PRESS LOGOS -->
   <div style="border-bottom:1px solid var(--border);padding:32px 0 28px;overflow:hidden;background:var(--surface);">
-    <p style="max-width:1440px;margin:0 auto 20px;padding:0 24px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">Covered in &mdash; replace with the confirmed publication list</p>
+    <p style="max-width:1440px;margin:0 auto 20px;padding:0 24px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted);">Covered in</p>
     <div class="marquee-wrap" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);overflow:hidden;">
       <div class="marquee" style="display:flex;width:max-content;white-space:nowrap;">
         <sc-for list="{{ pressLogos }}" as="p" hint-placeholder-count="12">
@@ -181,47 +245,36 @@ document.addEventListener("securitypolicyviolation", function (e) {
   <!-- PRESS MENTIONS -->
   <section id="press" style="padding:88px 24px;border-bottom:1px solid var(--border);">
     <div style="max-width:1440px;margin:0 auto;">
-      <div data-reveal style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;">
-        <div class="reveal">
-          <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">Press.</h2>
-        </div>
-        <p class="reveal" style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">newest first &darr;</p>
+      <div data-reveal style="margin-bottom:40px;">
+        <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">Press.</h2>
       </div>
-      <div data-reveal style="border-top:1px solid var(--border);">
-        <sc-for list="{{ mentions }}" as="m" hint-placeholder-count="6">
-          <a href="#" class="press-row" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;border-bottom:1px solid var(--border);padding:28px 16px;">
-            <span class="hide-mobile" style="font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--accent);width:80px;">{{ m.date }}</span>
-            <div style="min-width:0;">
-              <p style="margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,2.2vw,30px);line-height:1.08;">{{ m.headline }}</p>
-              <p style="margin:10px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ m.outlet }}</p>
+      <h3 class="pr-sub" style="margin-top:0;">About the studio <span>&middot; {{ studioCount }}</span></h3>
+      <div class="pr-grid">
+        <sc-for list="{{ studioPress }}" as="m" hint-placeholder-count="8">
+          <a href="{{ m.href }}" target="_blank" rel="noopener" class="pr-card">
+            <div class="pr-clip"><img src="../assets/press/{{ m.img }}" alt="" loading="lazy" decoding="async"></div>
+            <div class="pr-body">
+              <p class="pr-outlet">{{ m.outlet }}</p>
+              <p class="pr-head">{{ m.headline }}</p>
             </div>
-            <span class="press-arrow" style="font-family:var(--display);font-size:26px;color:var(--accent);">&rarr;</span>
           </a>
         </sc-for>
       </div>
-    </div>
-  </section>
-
-  <!-- FEATURES / VIDEO -->
-  <section id="features" style="padding:88px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
-    <div style="max-width:1440px;margin:0 auto;">
-      <div data-reveal style="margin-bottom:40px;">
-        <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,5.6vw,88px);line-height:.95;letter-spacing:-.01em;margin:0;">Video features.</h2>
-      </div>
-      <div data-reveal data-stagger style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px;">
-        <sc-for list="{{ features }}" as="f" hint-placeholder-count="3">
-          <div style="border:1px solid var(--border);background:var(--bg);">
-            <div style="position:relative;aspect-ratio:16/10;border-bottom:1px solid var(--border);overflow:hidden;">
-              <image-slot id="{{ f.slot }}" shape="rect" fit="cover" placeholder="{{ f.hint }}" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
+      <h3 class="pr-sub" style="margin-top:72px;">Records made here <span>&middot; {{ recordsCount }}</span></h3>
+      <div class="pr-grid">
+        <sc-for list="{{ recordsPress }}" as="m" hint-placeholder-count="8">
+          <a href="{{ m.href }}" target="_blank" rel="noopener" class="pr-card">
+            <div class="pr-clip"><img src="../assets/press/{{ m.img }}" alt="" loading="lazy" decoding="async"></div>
+            <div class="pr-body">
+              <p class="pr-outlet">{{ m.outlet }}</p>
+              <p class="pr-head">{{ m.headline }}</p>
             </div>
-            <div style="padding:24px;">
-              <p style="margin:0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--accent);">{{ f.kind }}</p>
-              <p style="margin:14px 0 0;font-family:var(--display);text-transform:uppercase;font-size:21px;line-height:1.08;">{{ f.title }}</p>
-              <p style="margin:12px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ f.meta }}</p>
-            </div>
-          </div>
+          </a>
         </sc-for>
       </div>
+      <sc-if value="{{ moreRecords }}">
+        <button type="button" onClick="{{ showAllPress }}" style="margin-top:32px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:14px 22px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.22em;cursor:pointer;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">{{ moreLabel }}</button>
+      </sc-if>
     </div>
   </section>
 
@@ -288,36 +341,70 @@ document.addEventListener("securitypolicyviolation", function (e) {
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Sage on ink&quot;,&quot;options&quot;:[&quot;Original (voltage yellow)&quot;,&quot;Clay on ink&quot;,&quot;Sage on ink&quot;,&quot;Clay on slate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
 class Component extends DCLogic {
+  state = { allPress: false };
   pad(i) { return String(i).padStart(2, "0"); }
 
   renderVals() {
-    const pad = this.pad.bind(this);
-
-    const awards = [
-      { name: "Award name", body: "What it was awarded for, and which project or record it recognised.", meta: "Category \u00b7 year \u2014 to be confirmed" },
-      { name: "Award name", body: "What it was awarded for, and which project or record it recognised.", meta: "Category \u00b7 year \u2014 to be confirmed" },
-      { name: "Award name", body: "What it was awarded for, and which project or record it recognised.", meta: "Category \u00b7 year \u2014 to be confirmed" }
-    ].map((a, i) => ({ ...a, num: pad(i + 1) }));
-
-    const P = ["Publication", "Magazine", "Daily", "Trade press", "Podcast", "Broadcaster"];
-    const pressLogos = [...P, ...P, ...P].map((t, i) => ({
+    const awards = [{"year": "2026", "what": "Independent Music: Recording / Mixing / Mastering \u2014 Acoustic", "who": "Nitin Muralikrishna, Ronak Runwal & Ajay Majethia", "role": "Faculty & alumni"}, {"year": "2026", "what": "Independent Song Recording & Mixing", "who": "Anuj Thakur", "role": "Alumni"}, {"year": "2024", "what": "Independent Song Recording, Mixing & Mastering", "who": "Ronak Runwal", "role": "Faculty"}, {"year": "2020", "what": "Independent Song Recording & Mixing", "who": "Nitin Muralikrishna", "role": "Faculty"}];
+    const outlets = ["Rolling Stone India", "GQ India", "Firstpost", "The Score Magazine", "Pune Mirror", "YourStory", "Homegrown", "Indian Music Diaries", "LBB", "T2", "A Humming Heart", "High on Score"];
+    const pressLogos = [...outlets, ...outlets].map((t, i) => ({
       text: t,
-      colorStyle: (i % 3 === 1) ? "color:var(--accent)" : "color:color-mix(in srgb, var(--fg) 20%, transparent)"
+      colorStyle: (i % 3 === 1) ? "color:var(--accent)" : "color:color-mix(in srgb, var(--fg) 34%, transparent)"
     }));
-
-    const mentions = [1, 2, 3, 4, 5, 6].map((i) => ({
-      date: "\u2014\u2014",
-      headline: "Headline of the press mention goes here",
-      outlet: "Publication name \u00b7 date \u2014 to be migrated"
-    }));
-
-    const features = [
-      { kind: "Interview", title: "Feature or interview title", meta: "Outlet \u00b7 date \u2014 to be migrated", slot: "gs-pr-f1", hint: "Drop a feature still" },
-      { kind: "Studio feature", title: "Feature or interview title", meta: "Outlet \u00b7 date \u2014 to be migrated", slot: "gs-pr-f2", hint: "Drop a feature still" },
-      { kind: "Panel / talk", title: "Feature or interview title", meta: "Outlet \u00b7 date \u2014 to be migrated", slot: "gs-pr-f3", hint: "Drop a feature still" }
+    const studioPress = [
+      {"img": "39.jpg", "outlet": "Rolling Stone India", "headline": "How Pune\u2019s Gray Spark Audio is fast becoming the city\u2019s go-to studio", "href": "https://rollingstoneindia.com/how-punes-gray-spark-audio-is-fast-becoming-the-citys-go-to-studio/"},
+      {"img": "00.jpg", "outlet": "Indian Music Diaries", "headline": "Top 10 recording studios in India for independent musicians", "href": "https://theindianmusicdiaries.com/top-10-recording-studios-in-india-for-independent-musicians/"},
+      {"img": "41.jpg", "outlet": "Indian Music Diaries", "headline": "Top 12 recording studios for independent musicians in India in 2021", "href": "https://theindianmusicdiaries.com/top-12-recording-studios-for-independent-musicians-in-india-in-2021/"},
+      {"img": "01.jpg", "outlet": "The Score Magazine", "headline": "Studio tour: Gray Spark Audio", "href": "https://joom.ag/wuZe/p44"},
+      {"img": "11.jpg", "outlet": "GQ India", "headline": "The coolest indie earworms are live in your living room", "href": "https://www.gqindia.com/content/the-coolest-indie-earworms-are-live-in-your-living-room/"},
+      {"img": "17.jpg", "outlet": "Firstpost", "headline": "Love live indie music? Go beyond noisy clubs to these alternative spaces", "href": "https://www.firstpost.com/entertainment/love-live-indie-music-go-beyond-noisy-clubs-to-these-alternative-spaces-to-get-your-fix-3051158.html"},
+      {"img": "16.jpg", "outlet": "Homegrown", "headline": "How people are innovating to keep live music in India alive", "href": "https://homegrown.co.in/article/801629/how-people-are-innovating-to-keep-live-music-in-india-alive"},
+      {"img": "06.jpg", "outlet": "T2 Online", "headline": "This Bring Your Own Headphones session lets you experience a live studio recording", "href": "http://t2online.com/lifestyle/this-bring-your-own-headphones-session-experience-live-studio-recording/cid/18948"},
+      {"img": "07.jpg", "outlet": "LBB Pune", "headline": "There are silent headphones parties happening in town & you need to go", "href": "https://lbb.in/pune/byoh/"},
+      {"img": "10.jpg", "outlet": "Pune Mirror", "headline": "Fresh off the boat", "href": "https://punemirror.indiatimes.com/entertainment/unwind/fresh-off-the-boat/articleshow/59087026.cms"},
+      {"img": "18.jpg", "outlet": "Aspirers", "headline": "Gray Spark Audio feature", "href": "https://indd.adobe.com/view/a7b78a46-a292-4a01-a5bc-59ca49d0a906"},
+      {"img": "19.jpg", "outlet": "The Golden Sparrow", "headline": "Reinventing live", "href": "https://medium.com/the-golden-sparrow/reinventing-live-5e31c9bc2b67"},
+      {"img": "42.jpg", "outlet": "A Humming Heart", "headline": "Watch: The F16s perform \u2018Moonchild\u2019 at Gray Spark Audio\u2019s BYOH", "href": "https://ahummingheart.com/fresh/videos/watch-the-f16s-perform-moonchild-at-gray-spark-audios-byoh/"},
+      {"img": "45.jpg", "outlet": "A Humming Heart", "headline": "Watch: Bhrigu Sahni performs \u2018Momentary Present\u2019 at BYOH Live", "href": "https://ahummingheart.com/fresh/videos/watch-bhrigu-sahni-performs-momentary-present-at-byoh-live/"}
     ];
-
-    return { awards, pressLogos, mentions, features };
+    const allRecords = [
+      {"img": "08.jpg", "outlet": "Rolling Stone India", "headline": "Premiere: Pune band Crack Chicken\u2019s fun-loving jam \u2018Kit Katt\u2019", "href": "https://rollingstoneindia.com/premiere-pune-band-crack-chicken-kit-katt-song/"},
+      {"img": "09.jpg", "outlet": "Rolling Stone India", "headline": "Shohini Maitra debuts emotional single \u2018For You\u2019", "href": "https://rollingstoneindia.com/vocalist-shohini-maitra-debuts-emotional-single/"},
+      {"img": "12.jpg", "outlet": "Rolling Stone India", "headline": "Mumbai singer-songwriter Sri executed a 15-city tour on his own", "href": "https://rollingstoneindia.com/mumbai-singer-songwriter-sri-executed-15-city-tour/"},
+      {"img": "13.jpg", "outlet": "Rolling Stone India", "headline": "Mumbai singer-songwriter Sri\u2019s evocative new single \u2018Gulaam\u2019", "href": "https://rollingstoneindia.com/sri-gulaam/"},
+      {"img": "14.jpg", "outlet": "Rolling Stone India", "headline": "Listen: Easy Wanderlings debut \u2018As Written in the Stars\u2019", "href": "https://rollingstoneindia.com/listen-easy-wanderlings-debut-as-written-in-the-stars/"},
+      {"img": "15.jpg", "outlet": "Rolling Stone India", "headline": "Gabriel Daniel explores self-identity with new EP \u2018Definiens\u2019", "href": "https://rollingstoneindia.com/gabriel-daniel-explores-self-identity-with-new-ep-definiens/"},
+      {"img": "20.jpg", "outlet": "Rolling Stone India", "headline": "Watch: Bhrigu Sahni performs his tranquil single \u2018Momentary Present\u2019 at BYOH Live", "href": "https://rollingstoneindia.com/watch-bhrigu-sahni-perform-tranquil-single-momentary-present/"},
+      {"img": "21.jpg", "outlet": "Rolling Stone India", "headline": "Shohini Maitra returns with poignant new single \u2018Stay\u2019", "href": "https://rollingstoneindia.com/shohini-maitra-returns-with-poignant-new-single-stay/"},
+      {"img": "22.jpg", "outlet": "Rolling Stone India", "headline": "Fresh Indie Fridays: Odyssey 147 \u2014 \u2018Chicken Nuggets\u2019", "href": "https://rollingstoneindia.com/fresh-indie-fridays-3/"},
+      {"img": "23.jpg", "outlet": "Rolling Stone India", "headline": "Nemophilis release 10th single \u2018Unsaid\u2019", "href": "https://rollingstoneindia.com/nemophilis-release-10th-single-unsaid/"},
+      {"img": "24.jpg", "outlet": "Rolling Stone India", "headline": "Hear Pune singer-songwriter Nida Siddiqui\u2019s breezy new single \u2018Butterflies\u2019", "href": "https://rollingstoneindia.com/hear-pune-singer-songwriter-nida-siddiquis-breezy-new-single-butterflies/"},
+      {"img": "25.jpg", "outlet": "Rolling Stone India", "headline": "Premiere: Pune instrumental rock band Celestial Teapot surge on \u2018Defgain\u2019", "href": "https://rollingstoneindia.com/premiere-celestial-teapot-defgain-perception-ep/"},
+      {"img": "26.jpg", "outlet": "High on Score", "headline": "Indie reviews: Gaurav Tophakhane\u2019s \u2018Kahaani\u2019", "href": "https://highonscore.com/gaurav-tophakhane-kahaani-score-indie-reviews/"},
+      {"img": "27.jpg", "outlet": "Social News XYZ", "headline": "\u2018Aahaa\u2019 lyric video \u2014 Sivakarthikeyan, Arun Prabu Purushothaman, Pradeep Kumar", "href": "https://www.socialnews.xyz/2020/09/07/vaazhl-aahaa-lyric-sivakarthikeyan-arun-prabu-purushothaman-pradeep-kumar-hd-video/"},
+      {"img": "28.jpg", "outlet": "YourStory", "headline": "Meet alternative rock singer Gabriel Daniel, an advocate for mental health through music", "href": "https://yourstory.com/weekender/alternative-rock-singer-gabriel-daniel-album"},
+      {"img": "29.jpg", "outlet": "A Humming Heart", "headline": "Watch: \u2018Haze\u2019 by Palindroma", "href": "https://ahummingheart.com/fresh/videos/watch-haze-by-palindroma/"},
+      {"img": "30.jpg", "outlet": "Rolling Stone India", "headline": "Hear Pune outfit Nemophilis\u2019 new rock ballad \u2018Close to You\u2019", "href": "https://rollingstoneindia.com/hear-pune-outfit-nemophilis-new-rock-ballad-close-to-you/"},
+      {"img": "32.jpg", "outlet": "Rolling Stone India", "headline": "Hear Firuzeh Mihrshahi\u2019s ukulele-aided new single \u2018Take Me to a Place\u2019", "href": "https://rollingstoneindia.com/hear-firuzeh-mihrshahis-ukulele-aided-new-single-take-me-to-a-place/"},
+      {"img": "33.jpg", "outlet": "Rolling Stone India", "headline": "Hear Rohit Vasudevan\u2019s new pop-jazz single \u2018Woh\u2019", "href": "https://rollingstoneindia.com/hear-rohit-vasudevans-new-pop-jazz-single-woh/"},
+      {"img": "34.jpg", "outlet": "Rolling Stone India", "headline": "Dhruv Trikannad: the new blues kid on the block", "href": "https://rollingstoneindia.com/dhruv-trikannad-the-new-blues-kid-on-the-block/"},
+      {"img": "35.jpg", "outlet": "Rolling Stone India", "headline": "Pune singer-songwriter Himanshu Chavan presents folksy acoustic debut EP \u2018Sparks\u2019", "href": "https://rollingstoneindia.com/pune-singer-songwriter-himanshu-chavan-presents-folksy-acoustic-debut-ep-sparks/"},
+      {"img": "36.jpg", "outlet": "Rolling Stone India", "headline": "Aarifah sings about her own evolution on breathtaking debut single \u2018Now She Knows\u2019", "href": "https://rollingstoneindia.com/aarifah-sings-about-her-own-evolution-on-breathtaking-debut-single-now-she-knows/"},
+      {"img": "37.jpg", "outlet": "Rolling Stone India", "headline": "Pune rockers Odyssey 147 release sophomore single \u2018Bluebird\u2019", "href": "https://rollingstoneindia.com/pune-rockers-odyssey-147-release-sophomore-single-bluebird/"},
+      {"img": "38.jpg", "outlet": "Rolling Stone India", "headline": "Udaipur singer-songwriter Saleha Paatwala releases luminous debut single \u2018Kismat\u2019", "href": "https://rollingstoneindia.com/udaipur-singer-songwriter-saleha-paatwala-releases-luminous-debut-single-kismat/"},
+      {"img": "40.jpg", "outlet": "Indian Music Diaries", "headline": "Lakshya Bhatnagar takes us on an emotional ride with his debut EP \u2018Kal Aaj Aur Kal\u2019", "href": "https://theindianmusicdiaries.com/lakshya-bhatnagar-takes-us-on-an-emotional-ride-with-his-debut-ep-kal-aaj-aur-kal/"},
+      {"img": "43.jpg", "outlet": "A Humming Heart", "headline": "779B, the latest jazz project on the block, offers noir jazz on debut release \u2018Nightwing\u2019", "href": "https://ahummingheart.com/reviews/nightwing-by-779b/"},
+      {"img": "44.jpg", "outlet": "A Humming Heart", "headline": "Old essence in a new bottle: in conversation with Nisha Satpute of Navarasa", "href": "https://ahummingheart.com/features/interviews/old-essence-in-a-new-bottle-in-conversation-with-nisha-satpute-of-collaborative-ghazal-project-navarasa/"}
+    ];
+    const showAll = !!(this.state && this.state.allPress);
+    const recordsPress = showAll ? allRecords : allRecords.slice(0, 8);
+    return {
+      awards, pressLogos, studioPress, recordsPress,
+      studioCount: String(studioPress.length), recordsCount: String(allRecords.length),
+      moreRecords: !showAll && allRecords.length > recordsPress.length,
+      moreLabel: "Show all " + allRecords.length + " \u2193",
+      showAllPress: () => this.setState({ allPress: true })
+    };
   }
 
   _ytReady() {
@@ -374,7 +461,6 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this._setupHeroVideo(this.props.heroVideoId ?? "gyTD9ICFeok");
     // Reveal-on-scroll: re-scanned on scroll/resize so sections rendered after
     // mount (and tall blocks that never cross a percentage threshold) still fire.
     const sweepReveals = () => {

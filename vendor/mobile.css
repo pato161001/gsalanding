@@ -162,7 +162,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
   /* Header CTA: keep it on one line next to the logo + menu button */
   #gs-root header > div { padding-left: 16px !important; padding-right: 68px !important; }
-  #gs-root header > div > a:last-child { padding: 12px 14px !important; letter-spacing: .06em !important; font-size: 12px !important; }
+  #gs-root header > div > a:last-child { padding: 12px 14px !important; letter-spacing: .14em !important; font-size: 10.5px !important; }
   .gs-burger { right: 12px; }
 
   /* Hero type */
@@ -187,7 +187,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 @media (max-width: 380px) {
   #gs-root .reel-tr { display: none; } /* the progress rail at the bottom carries the count */
-  #gs-root header > div > a:last-child { letter-spacing: .04em !important; padding: 10px 12px !important; font-size: 11.5px !important; }
+  #gs-root header > div > a:last-child { letter-spacing: .1em !important; padding: 10px 12px !important; font-size: 10px !important; }
   #gs-root header > div > a:last-child .gs-rec-dot { display: none; }
   #gs-root header > div > a:first-child img { height: 38px !important; }
 }
@@ -196,4 +196,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (hover: none) {
   #gs-root .hover-hint { display: none !important; }
   #gs-root .marquee-wrap:active .marquee, #gs-root .marquee-wrap:active .marquee-slow { animation-play-state: paused; }
+}
+
+/* Floating contact buttons sit on the right edge. On laptop-size screens (and
+   zoomed-in browsers) narrow the main content column so nothing runs under them. */
+@media (min-width: 901px) and (max-width: 1680px) {
+  #gs-root section :is([style*="max-width:1440px"], [style*="max-width: 1440px"]):not(:is([style*="max-width:1440px"], [style*="max-width: 1440px"]) *),
+  #gs-root footer :is([style*="max-width:1440px"], [style*="max-width: 1440px"]):not(:is([style*="max-width:1440px"], [style*="max-width: 1440px"]) *),
+  #gs-root .ai-wrap { max-width: min(1440px, calc(100% - 128px)) !important; }
 }

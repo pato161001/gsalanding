@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Studio — GraySpark Audio</title>
+<title>Recording Studio in Pune — Recording, Production, Mixing &amp; Mastering | GraySpark Audio</title>
+<meta name="description" content="GraySpark Audio is a state-of-the-art recording studio in Baner, Pune: recording, music production, mixing &amp; mastering, Dolby Atmos, film and ad music, across six interconnected studios.">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.google.com">
@@ -58,6 +59,55 @@ document.addEventListener("securitypolicyviolation", function (e) {
   [data-stagger].is-in > *:nth-child(5){ animation-delay:320ms; }
   .hover-underline { position:relative; }
   .nav-links a { transition: color .25s; }
+  /* "Get started" cards: hourly rate */
+  .pkg-rate { margin:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
+  .pkg-amt { font-family:var(--display); text-transform:uppercase; font-size:clamp(34px,3.2vw,46px); line-height:1; color:var(--accent); letter-spacing:.01em; }
+  .pkg-unit { font-family:var(--mono); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.22em; color:var(--muted2); }
+  /* studio portfolio grid: square cards like the live site's thumbnails */
+  .work-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); gap:16px; }
+  .work-card { position:relative; display:block; aspect-ratio:1/1; overflow:hidden; background:var(--surface2); border:1px solid var(--border); color:var(--fg); cursor:pointer; }
+  .work-cap { position:absolute; left:0; right:0; bottom:0; padding:16px; pointer-events:none; }
+  .work-title { font-family:var(--display); font-size:21px; text-transform:uppercase; line-height:1.05; margin:0; }
+  .work-credit { margin:8px 0 0; font-family:var(--mono); font-size:9px; text-transform:uppercase; letter-spacing:.2em; line-height:1.6; color:var(--accent); }
+  @media (max-width:600px) {
+    .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .work-cap { padding:10px; }
+    .work-title { font-size:15px; }
+    .work-credit { font-size:8px; letter-spacing:.12em; margin-top:5px; }
+    .work-card .work-badge { top:8px !important; right:8px !important; font-size:8px !important; padding:4px 6px !important; letter-spacing:.12em !important; }
+  }
+  /* studio hero: keyword line under the hook, inside the H1 */
+  .h1-sub > span { display:block; margin-top:.5em; font-size:clamp(20px,2.6vw,38px); line-height:1.1; letter-spacing:.01em; color:rgba(255,255,255,.92); }
+  /* studio services: text and photo side by side, alternating, vertically centred */
+  .svc-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,72px); align-items:center; }
+  .svc-text { min-width:0; }
+  .svc-media { position:relative; aspect-ratio:3/2; border:1px solid var(--border); overflow:hidden; background:#000; }
+  .svc-media img { transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+  .svc-row:hover .svc-media img { transform: scale(1.04); }
+  .svc-row:nth-child(even) .svc-media { order:-1; }
+  .svc-cta { margin-top:28px; display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); border-bottom:1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding-bottom:6px; transition: gap .25s, border-color .25s; }
+  .svc-cta:hover { gap:16px; border-color:var(--accent); }
+  @media (max-width:900px) {
+    .svc-split { grid-template-columns:minmax(0,1fr); gap:24px; }
+    .svc-media, .svc-row:nth-child(even) .svc-media { order:-1; }
+  }
+  /* studio hero: crossfading photo carousel with a slow zoom */
+  .hero-carousel { position:absolute; inset:0; overflow:hidden; background:#000; }
+  .hc-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.08); transition:opacity 1.6s ease; }
+  .hc-slide.is-on { opacity:1; animation:hc-zoom 7.5s linear forwards; }
+  @keyframes hc-zoom { from { transform:scale(1.08); } to { transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hc-slide, .hc-slide.is-on { animation:none; transform:none; transition:opacity .8s ease; } }
+  /* feature tags: fill with the accent on hover */
+  .gs-tag { display:inline-block; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+  .gs-tag:hover { background: var(--accent) !important; color: var(--accent-fg) !important; border-color: var(--accent) !important; transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .gs-tag:hover { transform: none; } }
+  /* hint lines ("scroll to see more ↓"): display type, accent colour, moving arrow */
+  .gs-hint-arrow { display:inline-block; margin-left:.3em; }
+  .gs-hint-arrow.down { animation: gs-hint-down 1.6s ease-in-out infinite; }
+  .gs-hint-arrow.right { animation: gs-hint-right 1.6s ease-in-out infinite; }
+  @keyframes gs-hint-down { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+  @keyframes gs-hint-right { 0%,100% { transform:translateX(0); } 50% { transform:translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .gs-hint-arrow { animation:none !important; } }
   .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
   .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
   .work-badge:empty { display:none; }
@@ -110,17 +160,14 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
-    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#25D366;border:1px solid #25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.08);transform:scale(1.06);">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.1 1.7-.1.6-.3 1-.8 1.2-1.4.1-.3.1-.6 0-.9l-.5-.4z"></path></svg>
     </a>
-    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;border:1px solid #fff;color:#000;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(.92);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
     </a>
-    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Enquire" href="../contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);border:1px solid var(--accent);color:var(--accent-fg);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.1);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-    </a>
-    <a data-label="Email" href="mailto:nikitab@gray-spark.com" aria-label="Email" title="nikitab@gray-spark.com" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m3 7 9 6 9-6"></path></svg>
     </a>
   </nav>
 
@@ -133,24 +180,30 @@ document.addEventListener("securitypolicyviolation", function (e) {
       <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="../studio/index.html" class="hover-underline" style="color:var(--accent);">Studio</a>
         <a href="../ai-audio/index.html" class="hover-underline">AI Audio</a>
-        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
         <a href="../facility/index.html" class="hover-underline">Facility</a>
         <a href="../blog/index.html" class="hover-underline">Blog</a>
         <a href="../pr/index.html" class="hover-underline">PR</a>
         <a href="../contact/index.html" class="hover-underline">Contact</a>
+        <a href="../voice-over/index.html" class="hover-underline">Voice Over</a>
       </nav>
-      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
+      <a href="../contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:13px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
 
   <!-- PAGE HERO -->
   <section class="hero" id="top" style="position:relative;height:100svh;min-height:760px;overflow:hidden;">
-    <img src="../assets/studio-recording.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-    <div data-videofade="" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:#000;">
-      <div data-videohost="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100vw,178vh,1352px);height:max(100vh,760px,56.25vw);">
-        <div style="width:100%;height:100%;"></div>
-      </div>
+    <div class="hero-carousel" aria-hidden="true">
+      <img class="hc-slide is-on" src="../assets/studio-a-live-room.jpg" alt="" fetchpriority="high">
+      <img class="hc-slide" data-hc-src="../assets/studio-a-neumann.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-control-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-mix-master.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-b-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-c-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-x-room-2.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-y-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-z-room.jpg" alt="" decoding="async">
+      <img class="hc-slide" data-hc-src="../assets/studio-gear-desk.jpg" alt="" decoding="async">
     </div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(255,180,60,.32), rgba(120,60,10,.5));"></div>
     <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);"></div>
@@ -164,12 +217,13 @@ document.addEventListener("securitypolicyviolation", function (e) {
       <h1 style="font-family:var(--display);text-transform:uppercase;letter-spacing:-.01em;line-height:.88;font-size:clamp(44px,9vw,152px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.55);">
         <span class="rise"><span>From idea to</span></span>
         <span class="rise"><span><span class="glow-accent" style="color:var(--accent);font-style:italic;">finished</span> work.</span></span>
+        <span class="rise h1-sub"><span>A state-of-the-art recording studio in&nbsp;Pune</span></span>
       </h1>
       <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;">
         <p class="gs-fadein" style="max-width:52ch;font-size:clamp(16px,1.4vw,20px);line-height:1.7;color:rgba(255,255,255,.86);margin:0;text-wrap:pretty;">Recording, music production, mixing, mastering and sound design &mdash; the people, spaces and expertise to take your project from idea to finished work.</p>
         <div class="gs-fadein" style="display:flex;flex-wrap:wrap;gap:8px;max-width:46ch;justify-content:flex-end;">
           <sc-for list="{{ heroTags }}" as="t" hint-placeholder-count="4">
-            <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:#fff;border:1px solid rgba(255,255,255,.55);padding:8px 12px;">{{ t }}</span>
+            <span class="gs-tag" style="font-family:var(--mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:#fff;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.6);padding:8px 13px;">{{ t }}</span>
           </sc-for>
         </div>
       </div>
@@ -187,18 +241,19 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
       <div data-reveal style="border-top:1px solid var(--border);">
         <sc-for list="{{ blocks }}" as="b">
-          <div id="{{ b.id }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:44px 16px;scroll-margin-top:96px;">
-            <div class="two-col" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start;">
-              <div style="min-width:0;">
+          <div id="{{ b.id }}" class="svc-row svc-grid" style="display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;border-bottom:1px solid var(--border);padding:56px 16px;scroll-margin-top:96px;">
+            <div class="svc-split">
+              <div class="svc-text">
                 <p style="font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,50px);line-height:1;letter-spacing:-.01em;margin:0;">{{ b.name }}</p>
                 <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;">
                   <sc-for list="{{ b.tags }}" as="t" hint-placeholder-count="3">
-                    <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);padding:8px 12px;">{{ t }}</span>
+                    <span class="gs-tag" style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);padding:8px 12px;">{{ t }}</span>
                   </sc-for>
                 </div>
-                <p style="margin:20px 0 0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.85;font-size:15px;text-wrap:pretty;">{{ b.body }}</p>
+                <p style="margin:22px 0 0;color:color-mix(in srgb, var(--fg) 86%, transparent);line-height:1.75;font-size:16px;text-wrap:pretty;max-width:60ch;">{{ b.body }}</p>
+                <a href="#book" class="svc-cta" data-service="{{ b.form }}">Enquire about {{ b.ctaName }}<span aria-hidden="true">&rarr;</span></a>
               </div>
-              <div class="tinted-shot" style="position:relative;aspect-ratio:4/3;border:1px solid var(--border);overflow:hidden;background:#000;">
+              <div class="tinted-shot svc-media">
                 <sc-if value="{{ b.img }}" hint-placeholder-val="{{ false }}">
                   <img loading="lazy" decoding="async" data-src="{{ b.img }}" alt="{{ b.imgAlt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
                 </sc-if>
@@ -217,7 +272,7 @@ document.addEventListener("securitypolicyviolation", function (e) {
         <div class="reveal">
           <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;">Our work by category.</h2>
         </div>
-        <p class="reveal" style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">choose a category &rarr;</p>
+        <p class="reveal" style="font-family:var(--display);font-size:clamp(17px,1.5vw,21px);color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;">choose a category<span class="gs-hint-arrow right" aria-hidden="true">→</span></p>
       </div>
 
       <div data-reveal style="display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:40px;">
@@ -226,23 +281,17 @@ document.addEventListener("securitypolicyviolation", function (e) {
         </sc-for>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;">
-        <sc-for list="{{ shownWork }}" as="w" hint-placeholder-count="6">
-          <div class="work-card hover-depth" data-yt="{{ w.yt }}" onClick="{{ openVideo }}" style="position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--surface2);border:1px solid var(--border);cursor:{{ w.cursor }};">
-            <sc-if value="{{ w.hasVideo }}">
-              <img loading="lazy" decoding="async" data-src="{{ w.img }}" alt="{{ w.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-            </sc-if>
-            <sc-if value="{{ w.noVideo }}">
-              <image-slot id="{{ w.slot }}" shape="rect" fit="cover" placeholder="{{ w.slotHint }}" style="position:absolute;inset:0;width:100%;height:100%;"></image-slot>
-            </sc-if>
-            <div class="work-tint" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:color-mix(in srgb, var(--accent) 26%, transparent);mix-blend-mode:multiply;"></div>
-            <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb, var(--bg) 94%, transparent) 0%,transparent 58%);"></div>
-            <div style="position:absolute;left:0;right:0;bottom:0;padding:16px;pointer-events:none;">
-              <p style="font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05;margin:0;">{{ w.title }}</p>
-              <p style="margin:8px 0 0;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);">{{ w.tag }}</p>
+      <div class="work-grid">
+        <sc-for list="{{ shownWork }}" as="w" hint-placeholder-count="8">
+          <a class="work-card hover-depth" href="{{ w.link }}" target="_blank" rel="noopener" data-yt="{{ w.yt }}" onClick="{{ openWork }}" aria-label="{{ w.title }} ({{ w.badge }})">
+            <img loading="lazy" decoding="async" data-src="{{ w.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.82) 26%,rgba(0,0,0,.35) 46%,transparent 62%);"></div>
+            <div class="work-cap">
+              <p class="work-title">{{ w.title }}</p>
+              <p class="work-credit">{{ w.tag }}</p>
             </div>
-            <span class="work-badge" style="position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);background:color-mix(in srgb, var(--bg) 78%, transparent);padding:5px 9px;pointer-events:none;">{{ w.badge }}</span>
-          </div>
+            <span class="work-badge" style="position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);background:color-mix(in srgb, var(--bg) 82%, transparent);padding:5px 9px;pointer-events:none;">{{ w.badge }}</span>
+          </a>
         </sc-for>
       </div>
     </div>
@@ -259,8 +308,11 @@ document.addEventListener("securitypolicyviolation", function (e) {
           <div class="hover-lift" style="background:var(--bg);outline:1px solid var(--border);padding:32px 28px;display:flex;flex-direction:column;gap:18px;min-height:300px;">
             <p style="font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.2vw,30px);line-height:1.05;margin:0;">{{ p.name }}</p>
             <div style="height:1px;width:48px;background:var(--accent);"></div>
+            <sc-if value="{{ p.hasRate }}">
+              <p class="pkg-rate"><span class="pkg-amt">{{ p.rate }}</span><span class="pkg-unit">{{ p.unit }}</span></p>
+            </sc-if>
             <p style="margin:0;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.75;font-size:14px;text-wrap:pretty;">{{ p.body }}</p>
-            <a href="#book" style="margin:auto 0 0;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 18px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;align-self:flex-start;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">Enquire &rarr;</a>
+            <a href="#book" data-service="{{ p.form }}" style="margin:auto 0 0;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--accent);color:var(--accent);padding:12px 18px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.25em;align-self:flex-start;transition:background .3s,color .3s;" style-hover="background:var(--accent);color:var(--accent-fg);">{{ p.cta }} &rarr;</a>
           </div>
         </sc-for>
       </div>
@@ -272,7 +324,6 @@ document.addEventListener("securitypolicyviolation", function (e) {
     <div data-reveal class="two-col" style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;">
       <div class="reveal-left">
         <h2 style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,104px);line-height:.9;letter-spacing:-.01em;margin:0;max-width:14ch;">Tell us about your project.</h2>
-        <p style="margin:28px 0 0;max-width:48ch;color:color-mix(in srgb, var(--fg) 84%, transparent);line-height:1.8;font-size:15px;text-wrap:pretty;">Send us the shape of the project and we&rsquo;ll come back with a room, a team and a timeline. If it&rsquo;s easier to just talk, call the studio &mdash; someone is usually on the floor.</p>
         <div style="margin-top:36px;display:flex;flex-direction:column;gap:12px;">
           <a href="tel:+917775018077" class="hover-underline" style="align-self:flex-start;font-family:var(--display);font-size:clamp(22px,2.4vw,32px);text-transform:uppercase;">+91 77750 18077</a>
           <a href="mailto:nikitab@gray-spark.com" class="hover-underline" style="align-self:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted2);">nikitab@gray-spark.com</a>
@@ -280,10 +331,10 @@ document.addEventListener("securitypolicyviolation", function (e) {
       </div>
 
       <form class="reveal-right" onsubmit="return false" style="display:flex;flex-direction:column;gap:24px;border:1px solid var(--border);padding:36px 32px;background:var(--bg);">
-        <sc-for list="{{ formFields }}" as="f" hint-placeholder-count="5">
+        <sc-for list="{{ formFields }}" as="f" hint-placeholder-count="3">
           <label style="display:flex;flex-direction:column;gap:10px;">
             <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">{{ f.label }}</span>
-            <input type="text" placeholder="{{ f.placeholder }}" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-family:var(--body);font-size:15px;color:var(--fg);outline:none;transition:border-color .3s;" style-focus="border-color:var(--accent)">
+            <input type="{{ f.type }}" autocomplete="{{ f.auto }}" inputmode="{{ f.mode }}" placeholder="{{ f.placeholder }}" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-family:var(--body);font-size:15px;color:var(--fg);outline:none;transition:border-color .3s;" style-focus="border-color:var(--accent)">
           </label>
         </sc-for>
         <label style="display:flex;flex-direction:column;gap:10px;">
@@ -293,10 +344,6 @@ document.addEventListener("securitypolicyviolation", function (e) {
               <option value="{{ o }}">{{ o }}</option>
             </sc-for>
           </select>
-        </label>
-        <label style="display:flex;flex-direction:column;gap:10px;">
-          <span style="font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.26em;color:var(--muted);">Anything else</span>
-          <textarea rows="3" placeholder="Reference tracks, timeline, budget range&hellip;" style="background:transparent;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-family:var(--body);font-size:15px;color:var(--fg);outline:none;resize:vertical;transition:border-color .3s;" style-focus="border-color:var(--accent)"></textarea>
         </label>
         <button type="submit" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--accent-fg);border:none;padding:18px 24px;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.24em;cursor:pointer;transition:filter .3s;" style-hover="filter:brightness(1.12)">
           Send enquiry
@@ -371,19 +418,27 @@ class Component extends DCLogic {
 
   getWork() {
     return [
-      { title: "Easy Wanderlings", tag: "Recording \u00b7 Mix \u00b7 Master", styles: ["indie"], yt: "-3V4OpteifI" },
-      { title: "Fursat \u2014 Pawandeep Rajan", tag: "Mix \u00b7 Master", styles: ["indie", "hindie"], yt: "H62wQEns5DU" },
-      { title: "Hindi Medium \u2014 Fakiri", tag: "Recording \u00b7 Post", styles: ["hindie"], yt: "E8eQFhBiIiE" },
-      { title: "Sacred Games", tag: "Recording \u00b7 Netflix", styles: ["film", "sound-design"], yt: "gSyY8Aav2e0" },
-      { title: "Ajeeb Daastaans", tag: "Recording \u00b7 Netflix", styles: ["film"], yt: "eRbgl2gJQYg" },
-      { title: "Tango Malhar", tag: "Film sound \u00b7 Music", styles: ["film"], yt: "YQ_Aq46VEE4" },
-      { title: "Clash of Clans", tag: "Recording \u00b7 Production \u00b7 Mix", styles: ["ads", "sound-design"], yt: "FIPBJuogkr0" },
-      { title: "Britannia", tag: "Sound design", styles: ["ads", "sound-design"], yt: "RYo6ppCmFu4" },
-      { title: "ICC Champions Trophy", tag: "Ad music \u00b7 Sound design", styles: ["ads"], slot: "gs-st-icc", slotHint: "Drop an ICC still" },
-      { title: "KIA", tag: "Ad music \u00b7 Sound design", styles: ["ads"], slot: "gs-st-kia", slotHint: "Drop a KIA still" },
-      { title: "Varshangalkku Shesham", tag: "Film music \u00b7 Sound design", styles: ["film"], slot: "gs-st-varsha", slotHint: "Drop a film still" },
-      { title: "Cover sessions \u2014 vol. 01", tag: "Cover song production", styles: ["cover"], slot: "gs-st-cover1", slotHint: "Drop a cover-session still" },
-      { title: "Cover sessions \u2014 vol. 02", tag: "Cover song production", styles: ["cover"], slot: "gs-st-cover2", slotHint: "Drop a cover-session still" }
+      {"title": "Hindi Medium \u2014 Fakiri", "tag": "Recorded \u00b7 Post production", "styles": ["film"], "link": "https://youtu.be/E8eQFhBiIiE", "yt": "E8eQFhBiIiE", "img": "../assets/work/hindi-medium.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Tango Malhar", "tag": "Film sound \u00b7 Recorded, mixed & mastered music", "styles": ["film"], "link": "https://www.youtube.com/watch?v=YQ_Aq46VEE4", "yt": "YQ_Aq46VEE4", "img": "../assets/work/tango-malhar.jpg", "badge": "\u25b6 Watch"},
+      {"title": "SunBean", "tag": "Music production", "styles": ["ads"], "link": "https://youtu.be/wB398wjPv1I", "yt": "wB398wjPv1I", "img": "../assets/work/sunbean.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Gaurav Tophakhane", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/-1Z71snM_Oc", "yt": "-1Z71snM_Oc", "img": "../assets/work/gaurav-tophakhane.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Ramayaa", "tag": "Produced \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://open.spotify.com/track/2ghqBIxAPyyIt8F3JiAhaw", "yt": "", "img": "../assets/work/ramayaa.jpg", "badge": "Listen \u2197"},
+      {"title": "Sacred Games", "tag": "Recording", "styles": ["film"], "link": "https://youtu.be/gSyY8Aav2e0", "yt": "gSyY8Aav2e0", "img": "../assets/work/sacred-games.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Britannia", "tag": "Sound design", "styles": ["ads"], "link": "https://youtu.be/RYo6ppCmFu4", "yt": "RYo6ppCmFu4", "img": "../assets/work/britannia.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Virat Kohli \u2014 Puma", "tag": "Voice over", "styles": ["ads"], "link": "https://www.facebook.com/virat.kohli/videos/1344599028960530", "yt": "", "img": "../assets/work/virat-kohli-puma.jpg", "badge": "Watch \u2197"},
+      {"title": "Piyush Bhisekar", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/dmXTk-Vqu7c", "yt": "dmXTk-Vqu7c", "img": "../assets/work/piyush-bhisekar.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Sanjeev T", "tag": "Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/7PfDZ6FTGJU", "yt": "7PfDZ6FTGJU", "img": "../assets/work/sanjeev-t.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Ajeeb Daastaans \u2014 Sang Rehna", "tag": "Recorded", "styles": ["film"], "link": "https://youtu.be/eRbgl2gJQYg", "yt": "eRbgl2gJQYg", "img": "../assets/work/ajeeb-daastaans.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Clash of Clans", "tag": "Recorded \u00b7 Music produced \u00b7 Mixed", "styles": ["ads"], "link": "https://youtu.be/FIPBJuogkr0", "yt": "FIPBJuogkr0", "img": "../assets/work/clash-of-clans.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Harish Budhwani", "tag": "Recorded \u00b7 Mixed", "styles": ["music"], "link": "https://open.spotify.com/track/7oqczzTqckOYUbOeqnl0wm", "yt": "", "img": "../assets/work/harish-budhwani.jpg", "badge": "Listen \u2197"},
+      {"title": "Khayaal \u2014 Arijit Anand & Ankita Barwad", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/8STNB6oSr-8", "yt": "8STNB6oSr-8", "img": "../assets/work/khayaal.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Fursat \u2014 Pawandeep Rajan", "tag": "Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/H62wQEns5DU", "yt": "H62wQEns5DU", "img": "../assets/work/fursat.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Easy Wanderlings", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/-3V4OpteifI", "yt": "-3V4OpteifI", "img": "../assets/work/easy-wanderlings.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Palindromamusic", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/HRyPSc9NUos", "yt": "HRyPSc9NUos", "img": "../assets/work/palindromamusic.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Celestial Teapot", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/wSqGkVBw-vE", "yt": "wSqGkVBw-vE", "img": "../assets/work/celestial-teapot.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Nida Siddiqui", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/2Z4PWZGsMWw", "yt": "2Z4PWZGsMWw", "img": "../assets/work/nida-siddiqui.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Aditya Anand", "tag": "Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/ng-JV_oDYkw", "yt": "ng-JV_oDYkw", "img": "../assets/work/aditya-anand.jpg", "badge": "\u25b6 Watch"},
+      {"title": "Shreyas Iyengar", "tag": "Recorded \u00b7 Mixed \u00b7 Mastered", "styles": ["music"], "link": "https://youtu.be/LxV9TZgFpAk", "yt": "LxV9TZgFpAk", "img": "../assets/work/shreyas-iyengar.jpg", "badge": "\u25b6 Watch"}
     ];
   }
 
@@ -393,31 +448,30 @@ class Component extends DCLogic {
     const heroTags = ["Recording", "Music production", "Mix & master", "Film music", "Ad music", "Dolby Atmos 7.1.4"];
 
     const blocks = [
-      { id: "recording", name: "Recording", img: "../assets/studio-recording.jpg", imgAlt: "Guitarist tracking an acoustic take in the live room", tags: ["Albums & EPs", "Live multitrack", "Session musicians"],
+      { id: "recording", name: "Recording", form: "Recording", ctaName: "recording", img: "../assets/studio-recording.jpg", imgAlt: "Guitarist tracking an acoustic take in the live room", tags: ["Albums & EPs", "Live multitrack", "Session musicians"],
         body: "From full albums and EPs to live multitrack recordings, we offer the space, gear and people to bring your music to life. Our expansive backline and roster of session musicians help fill any gaps. All six studios are interconnected, allowing bands to record live while keeping every instrument cleanly isolated." },
-      { id: "production", name: "Music Production", img: "../assets/studio-production.jpg", imgAlt: "Producer and artist building an arrangement in the production room", tags: ["Arrangement", "Sound design", "EPs & albums"],
+      { id: "production", name: "Music Production", form: "Music production", ctaName: "production", img: "../assets/studio-production.jpg", imgAlt: "Producer and artist building an arrangement in the production room", tags: ["Arrangement", "Sound design", "EPs & albums"],
         body: "Whether you're starting with just a set of lyrics or a fully formed idea, we help shape it into a finished track. We work with solo artists, composers and bands, from developing arrangements and sounds to producing complete EPs and albums, bringing the right creative and technical expertise to every project." },
-      { id: "mix", name: "Mix & Master", img: "../assets/studio-mix-master.jpg", imgAlt: "Engineer mixing at the Neumann-monitored desk in Studio A", tags: ["Dolby Atmos 7.1.4", "Stereo", "Neumann partner"],
+      { id: "mix", name: "Mix & Master", form: "Mix & master", ctaName: "mixing & mastering", img: "../assets/studio-mix-master.jpg", imgAlt: "Engineer mixing at the Neumann-monitored desk in Studio A", tags: ["Dolby Atmos 7.1.4", "Stereo", "Neumann partner"],
         body: "Our flagship mix and master space is built for precision, with Dolby Atmos 7.1.4 monitoring and a Neumann-designed monitoring setup. As a Neumann partner, we bring world-class monitoring and immersive audio expertise to every project, from detailed stereo mixes to fully immersive Dolby Atmos productions." },
-      { id: "film", name: "Film Music & Sound Design", img: "../assets/film-music-collage.jpg", imgAlt: "Posters from films and series scored at Gray Spark — Ajeeb Daastaans, Varshangalkku Shesham, Tango Malhar, Sacred Games, Hindi Medium", tags: ["Background score", "Foley", "Location sound", "Mixing"],
+      { id: "film", name: "Film Music & Sound Design", form: "Film music & sound design", ctaName: "film music", img: "../assets/film-music-collage.jpg", imgAlt: "Posters from films and series scored at Gray Spark — Ajeeb Daastaans, Varshangalkku Shesham, Tango Malhar, Sacred Games, Hindi Medium", tags: ["Background score", "Foley", "Location sound", "Mixing"],
         body: "Our exceptional group of sound designers, location sound engineers, background score composers, foley artists and mixing engineers, in conjunction with our state-of-the-art facilities, can produce sound quality that meets international standards. We meticulously select the talent that aligns with your project's needs, ensuring you receive excellent value for your investment." },
-      { id: "ads", name: "Ad Music & Sound Design", img: "../assets/ad-music-collage.jpg", imgAlt: "Stills from campaigns with Gray Spark music — Kia, SBI, Samsung Galaxy AI, Clash of Clans, Infosys", tags: ["Jingles", "MOGOs", "Brand anthems", "Campaigns"],
+      { id: "ads", name: "Ad Music & Sound Design", form: "Ad music & sound design", ctaName: "ad music", img: "../assets/ad-music-collage.jpg", imgAlt: "Stills from campaigns with Gray Spark music — Kia, SBI, Samsung Galaxy AI, Clash of Clans, Infosys", tags: ["Jingles", "MOGOs", "Brand anthems", "Campaigns"],
         body: "Gray Spark Audio has extensive experience crafting music and sound that elevates stories for some of the world's leading brands. From powerful campaigns for SBI and Samsung, to global sports anthems for the ICC World Cup, and dynamic soundtracks for KIA, our work blends creativity with precision \u2014 audio that not only complements visuals but resonates deeply with audiences worldwide." }
     ].map((b, i) => ({ ...b, num: pad(i + 1) }));
 
     const packages = [
-      { name: "Studio A \u2014 day booking", body: "The flagship room for a full day: live tracking, outboard, mastering suite and a Neumann-powered Dolby Atmos 7.1.4 setup, with an engineer on the desk." },
-      { name: "Studio B \u2014 day booking", body: "The compact room for vocals, dubbing and editing. Ideal for voice-over days, ADR sessions and focused overdubs." },
-      { name: "Mix & master", body: "Per-track or per-release mixing and mastering, delivered in stereo or fully immersive Dolby Atmos \u2014 with revisions built into the process." },
-      { name: "Beat production", body: "Original production from a brief or a reference \u2014 arrangement, sounds and a finished, mix-ready instrumental." },
-      { name: "Cover song production", body: "A full cover production: arrangement, session players where needed, vocal recording, mix and master." }
-    ].map((p, i) => ({ ...p, num: pad(i + 1) }));
+      { name: "Studio A \u2014 day booking", rate: "\u20b91,550", unit: "per hour", form: "Studio A day booking", body: "The flagship room for a full day: live tracking, outboard, mastering suite and a Neumann-powered Dolby Atmos 7.1.4 setup, with an engineer on the desk." },
+      { name: "Studio B \u2014 day booking", rate: "\u20b91,000", unit: "per hour", form: "Studio B day booking", body: "The compact room for vocals, dubbing and editing. Ideal for voice-over days, ADR sessions and focused overdubs." },
+      { name: "Mix & master", form: "Mix & master", body: "Per-track or per-release mixing and mastering, delivered in stereo or fully immersive Dolby Atmos \u2014 with revisions built into the process." },
+      { name: "Beat production", rate: "Custom rates", unit: "", cta: "Contact us", form: "Beat production", body: "Original production from a brief or a reference \u2014 arrangement, sounds and a finished, mix-ready instrumental." },
+      { name: "Cover song production", form: "Cover song production", body: "A full cover production: arrangement, session players where needed, vocal recording, mix and master." }
+    ].map((p, i) => ({ ...p, num: pad(i + 1), hasRate: !!p.rate, cta: p.cta || (p.rate ? "Book now" : "Enquire now"), unit: p.unit || "" }));
 
     const formFields = [
-      { label: "Your name", placeholder: "Who are we talking to?" },
-      { label: "Email", placeholder: "you@studio.com" },
-      { label: "Phone", placeholder: "+91" },
-      { label: "Project / artist name", placeholder: "What's it called?" }
+      { label: "Your name", placeholder: "Who are we talking to?", type: "text", auto: "name", mode: "text" },
+      { label: "Phone number", placeholder: "+91", type: "tel", auto: "tel", mode: "tel" },
+      { label: "Email", placeholder: "you@example.com", type: "email", auto: "email", mode: "email" }
     ];
 
     const formServices = ["Recording", "Music production", "Mix & master", "Film music & sound design", "Ad music & sound design", "Studio A day booking", "Studio B day booking", "Beat production", "Cover song production", "Not sure yet"];
@@ -433,12 +487,9 @@ class Component extends DCLogic {
 
     const TABS = [
       { key: "all", label: "All" },
-      { key: "indie", label: "Indie" },
-      { key: "hindie", label: "Hindie" },
-      { key: "cover", label: "Cover songs" },
-      { key: "film", label: "Film" },
-      { key: "ads", label: "Ads" },
-      { key: "sound-design", label: "Sound design" }
+      { key: "music", label: "Artists & music" },
+      { key: "film", label: "Film & series" },
+      { key: "ads", label: "Ads & brands" }
     ];
     const base = "font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.22em;padding:12px 18px;cursor:pointer;transition:background .3s,color .3s,border-color .3s;border:1px solid ";
     const styleTabs = TABS.map((t) => {
@@ -452,27 +503,15 @@ class Component extends DCLogic {
     });
 
     const filtered = active === "all" ? all : all.filter((w) => w.styles.indexOf(active) > -1);
-    const shownWork = filtered.map((w, i) => ({
-      ...w,
-      hasVideo: !!w.yt,
-      noVideo: !w.yt,
-      img: w.yt ? yt(w.yt) : "",
-      cursor: w.yt ? "pointer" : "default",
-      badge: w.yt ? "\u25B6 Watch" : "",
-      slot: w.slot || "",
-      slotHint: w.slotHint || "Drop an image"
-    }));
-
-    const missing = filtered.filter((w) => !w.yt).length;
-    const workNote = missing > 0
-      ? "Showing " + pad(filtered.length) + " projects \u2014 " + pad(missing) + " awaiting final work links and stills."
-      : "Showing " + pad(filtered.length) + " projects \u2014 click any card to play the reel.";
+    const shownWork = filtered;
+    const workNote = "";
 
     return Object.assign({}, this.getData(), {
       styleTabs, shownWork, workNote,
       pickStyle: (e) => this.setState({ style: e.currentTarget.getAttribute("data-style") }),
       stopProp: (e) => e.stopPropagation(),
       openVideo: (e) => this._openVideo(e.currentTarget.getAttribute("data-yt")),
+      openWork: (e) => { const id = e.currentTarget.getAttribute("data-yt"); if (id && window.YT && window.YT.Player && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); this._openVideo(id); } },
       closeVideo: () => this._closeVideo()
     });
   }
@@ -531,7 +570,6 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this._setupHeroVideo(this.props.heroVideoId ?? "gyTD9ICFeok");
     // Reveal-on-scroll: re-scanned on scroll/resize so sections rendered after
     // mount (and tall blocks that never cross a percentage threshold) still fire.
     const sweepReveals = () => {
@@ -615,6 +653,46 @@ class Component extends DCLogic {
     Object.entries(p).forEach(([k, v]) => root.style.setProperty(k, v));
   }
 }
+</script>
+<script>
+// Studio hero carousel: next photo every 5.5s, loading each one just before it
+// shows; skips while the hero is off screen or the tab is hidden. It always
+// looks the carousel up fresh, so it keeps working after the page re-renders.
+(function () {
+  var DELAY = 5500;
+  function prime(img) { var s = img && img.getAttribute("data-hc-src"); if (s) { img.src = s; img.removeAttribute("data-hc-src"); } }
+  function tick() {
+    var box = document.querySelector(".hero-carousel");
+    if (!box || document.hidden) return;
+    var r = box.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight || !r.height) return;
+    var all = [].slice.call(box.querySelectorAll(".hc-slide")); if (all.length < 2) return;
+    var i = all.findIndex(function (s) { return s.classList.contains("is-on"); }); if (i < 0) i = 0;
+    var next = all[(i + 1) % all.length], after = all[(i + 2) % all.length];
+    prime(next);
+    var show = function () {
+      all.forEach(function (s) { s.classList.remove("is-on"); });
+      void next.offsetWidth;            // restart the zoom animation
+      next.classList.add("is-on");
+      prime(after);                     // fetch the one after while this one shows
+    };
+    if (next.complete && next.naturalWidth) show(); else next.addEventListener("load", show, { once: true });
+  }
+  // fetch the second photo early so the first change is instant
+  setTimeout(function () { var b = document.querySelector(".hero-carousel"); if (b) prime(b.querySelectorAll(".hc-slide")[1]); }, 1500);
+  setInterval(tick, DELAY);
+})();
+</script>
+<script>
+// "Enquire about …" links on the service rows: after jumping to the form,
+// pre-select that service in the "What do you need" dropdown.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[data-service]");
+  if (!a) return;
+  var sel = document.querySelector("#book select");
+  var v = a.getAttribute("data-service");
+  if (sel && v) { sel.value = v; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+});
 </script>
 </body>
 </html>

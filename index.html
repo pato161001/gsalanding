@@ -74,6 +74,17 @@ document.addEventListener("securitypolicyviolation", function (e) {
 
   .hover-underline { position:relative; }
   .nav-links a { transition: color .25s; }
+  /* feature tags: fill with the accent on hover */
+  .gs-tag { display:inline-block; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+  .gs-tag:hover { background: var(--accent) !important; color: var(--accent-fg) !important; border-color: var(--accent) !important; transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .gs-tag:hover { transform: none; } }
+  /* hint lines ("scroll to see more ↓"): display type, accent colour, moving arrow */
+  .gs-hint-arrow { display:inline-block; margin-left:.3em; }
+  .gs-hint-arrow.down { animation: gs-hint-down 1.6s ease-in-out infinite; }
+  .gs-hint-arrow.right { animation: gs-hint-right 1.6s ease-in-out infinite; }
+  @keyframes gs-hint-down { 0%,100% { transform:translateY(0); } 50% { transform:translateY(5px); } }
+  @keyframes gs-hint-right { 0%,100% { transform:translateX(0); } 50% { transform:translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .gs-hint-arrow { animation:none !important; } }
   .gs-social { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:50%; color:var(--fg); transition:color .25s, border-color .25s, background .25s; }
   .gs-social:hover { color:var(--accent-fg); background:var(--accent); border-color:var(--accent); }
   /* sound buttons: speaker icon, crossed out while muted */
@@ -151,17 +162,14 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
 
 
   <nav class="quick-contact" aria-label="Quick contact" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;">
-    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="WhatsApp" href="https://wa.me/917775018077" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#25D366;border:1px solid #25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.08);transform:scale(1.06);">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8.5.2 1 .4 1.5.5.6.2 1.2.1 1.7-.1.6-.3 1-.8 1.2-1.4.1-.3.1-.6 0-.9l-.5-.4z"></path></svg>
     </a>
-    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Call" href="tel:+917775018077" aria-label="Call the studio" title="Call +91 77750 18077" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fff;border:1px solid #fff;color:#000;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(.92);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
     </a>
-    <a data-label="Enquire" href="contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
+    <a data-label="Enquire" href="contact/index.html" aria-label="Inquiry form" title="Inquiry form" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--accent);border:1px solid var(--accent);color:var(--accent-fg);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:filter .25s,transform .25s;" style-hover="filter:brightness(1.1);transform:scale(1.06);">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-    </a>
-    <a data-label="Email" href="mailto:nikitab@gray-spark.com" aria-label="Email" title="nikitab@gray-spark.com" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:color-mix(in srgb, var(--surface2) 60%, transparent);border:1px solid color-mix(in srgb, var(--fg) 10%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--fg);transition:background .25s,color .25s;" style-hover="background:var(--accent);color:var(--accent-fg);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m3 7 9 6 9-6"></path></svg>
     </a>
   </nav>
 
@@ -185,13 +193,13 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
       <nav class="nav-links" style="display:flex;gap:28px;font-family:var(--body);font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb, var(--fg) 84%, transparent);">
         <a href="studio/index.html" class="hover-underline">Studio</a>
         <a href="ai-audio/index.html" class="hover-underline">AI Audio</a>
-        <a href="voice-over/index.html" class="hover-underline">Voice Over</a>
         <a href="facility/index.html" class="hover-underline">Facility</a>
         <a href="blog/index.html" class="hover-underline">Blog</a>
         <a href="pr/index.html" class="hover-underline">PR</a>
         <a href="contact/index.html" class="hover-underline">Contact</a>
+        <a href="voice-over/index.html" class="hover-underline">Voice Over</a>
       </nav>
-      <a href="contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--body);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;" style-hover="filter:brightness(1.1)">Contact us
+      <a href="contact/index.html" style="display:inline-flex;align-items:center;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;padding:13px 20px;" style-hover="filter:brightness(1.1)">Contact us
       </a>
     </div>
   </header>
@@ -238,18 +246,14 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
   </div>
 
   <!-- ABOUT + STATS -->
-  <section id="about" style="position:relative;padding:96px 24px;border-bottom:1px solid var(--border);overflow:hidden;">
-    <div class="yellow-tint vignette" style="position:absolute;inset:0;">
-      <img loading="lazy" decoding="async" src="assets/story-console.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;filter:grayscale(.55) contrast(1.1) brightness(.55) sepia(.35);">
-    </div>
-    <div style="position:absolute;inset:0;background:rgba(10,10,10,.6);"></div>
+  <section id="about" style="position:relative;padding:96px 24px;border-bottom:1px solid var(--border);overflow:hidden;background:var(--bg);">
 
     <div data-reveal="" class="about-grid" style="position:relative;z-index:10;max-width:1440px;margin:0 auto;">
       <div class="reveal-right" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
         <h2 style="font-size:clamp(24px,3.2vw,44px);line-height:1.2;letter-spacing:-.01em;max-width:34ch;font-weight:600;margin:0;text-wrap:pretty;">We’re Gray Spark Audio, a recording studio in Pune specializing in the <span class="glow-red" style="color:var(--accent);">Art of Sound.</span></h2>
         <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;max-width:88ch;text-align:left;">
-          <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai. Our team of acclaimed engineers works across ads, films, scores, jingles, voice-overs, indie music, and more.</p>
-          <p style="margin:0;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Home to six state-of-the-art studios — six dedicated studio spaces. We serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions — delivering convenience and quality under one roof.</p>
+          <p style="margin:0;color:color-mix(in srgb, var(--fg) 92%, transparent);line-height:1.75;font-size:clamp(16px,1.25vw,18px);text-wrap:pretty;">Established in 2011 by Ronak Runwal, Gray Spark is a 5000 sq. ft. music production and audio post-production facility, just a couple of hours from Mumbai. Our team of acclaimed engineers works across ads, films, scores, jingles, voice-overs, indie music, and more.</p>
+          <p style="margin:0;color:color-mix(in srgb, var(--fg) 92%, transparent);line-height:1.75;font-size:clamp(16px,1.25vw,18px);text-wrap:pretty;">Home to six state-of-the-art studios — six dedicated studio spaces. We serve both indie artists and commercial producers. At Gray Spark, we believe in turnkey solutions — delivering convenience and quality under one roof.</p>
         </div>
         <figure style="margin:40px 0 0;position:relative;width:100%;max-width:1100px;text-align:center;">
           <div class="tinted-shot" style="position:relative;overflow:hidden;border:1px solid var(--border);aspect-ratio:16/9;background:#000;">
@@ -286,7 +290,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
                 <p class="svc-name" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3.4vw,48px);line-height:1;letter-spacing:-.01em;margin:0;">{{ s.name }}</p>
                 <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;">
                   <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="3">
-                    <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);background:transparent;padding:8px 12px;">{{ t }}</span>
+                    <span class="gs-tag" style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--muted2);border:1px solid var(--border);background:transparent;padding:8px 12px;">{{ t }}</span>
                   </sc-for>
                 </div>
                 <p style="margin:18px 0 0;max-width:70ch;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">{{ s.body }}</p>
@@ -326,7 +330,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
       <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,.1) 30%, rgba(10,10,10,.2) 60%, rgba(10,10,10,.92) 100%);"></div>
       <div class="hide-mobile" style="position:absolute;top:96px;left:24px;z-index:20;">
         <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent);margin:0 0 8px;">Portfolio</p>
-        <p style="font-family:var(--script);font-size:30px;color:var(--accent);transform:rotate(-2deg);margin:0;">scroll to see more ↓</p>
+        <p style="font-family:var(--display);font-size:clamp(17px,1.5vw,21px);color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;">scroll to see more<span class="gs-hint-arrow down" aria-hidden="true">↓</span></p>
       </div>
       <button class="gs-sound reel-sound" type="button" data-sec="portfolio" onClick="{{ toggleSound }}" aria-label="Unmute" title="Unmute" style="position:absolute;top:84px;right:24px;z-index:30;"><svg class="ico-off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="ico-on" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
       <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:70%;z-index:15;pointer-events:none;background:linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.35) 55%, transparent);"></div>
@@ -360,7 +364,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
   <section id="why" style="padding:96px 24px;border-bottom:1px solid var(--border);background:var(--surface);">
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="" style="margin-bottom:56px;">
-        <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:20ch;">Why Gray Spark.</h2>
+        <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;max-width:20ch;">Why Gray Spark?</h2>
       </div>
       <div data-reveal="" data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1px;padding:1px;">
         <sc-for list="{{ usps }}" as="u">
@@ -409,7 +413,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
     <div style="margin-top:56px;padding-bottom:96px;">
       <div style="max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;gap:24px;flex-wrap:wrap;">
         <p style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--muted2);margin:0;">verbatim from our Google listing</p>
-        <p class="hover-hint" style="font-family:var(--script);font-size:clamp(24px,2.5vw,30px);color:var(--accent);transform:rotate(-2deg);margin:0;">hover to pause →</p>
+        <p class="hover-hint" style="font-family:var(--display);font-size:clamp(17px,1.5vw,21px);color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.05em;line-height:1.15;">hover to pause<span class="gs-hint-arrow right" aria-hidden="true">→</span></p>
       </div>
       <div class="marquee-wrap" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);overflow:hidden;">
         <ul class="marquee" style="display:flex;width:max-content;gap:20px;padding-right:20px;margin:0;list-style:none;padding-left:0;">
@@ -501,7 +505,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
         <p style="margin:20px 0 0;max-width:56ch;color:rgba(255,255,255,.86);line-height:1.8;font-size:15px;text-wrap:pretty;">Studio A runs live film and OTT work, independent music releases, advertising and branded content, including large-scale campaigns mixed in Dolby Atmos.</p>
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px;">
           <sc-for list="{{ atmosTags }}" as="t" hint-placeholder-count="3">
-            <span style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;">{{ t }}</span>
+            <span class="gs-tag" style="font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:8px 12px;">{{ t }}</span>
           </sc-for>
         </div>
       </div>
@@ -516,7 +520,7 @@ document.addEventListener("error", function(e){ var t = e.target; if (t && t.has
     <div style="max-width:1440px;margin:0 auto;">
       <div data-reveal="">
         <h2 class="reveal" style="font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,8vw,148px);line-height:.88;letter-spacing:-.01em;max-width:15ch;margin:0;">Start your project.</h2>
-        <a href="contact/index.html" class="reveal hover-lift" style="margin-top:40px;display:inline-flex;align-items:center;gap:16px;background:var(--accent);color:var(--accent-fg);padding:20px 32px;font-family:var(--display);font-size:22px;text-transform:uppercase;">Book a session <span>→</span></a>
+        <a href="contact/index.html" class="reveal hover-lift" style="margin-top:40px;display:inline-flex;align-items:center;gap:16px;background:var(--accent);color:var(--accent-fg);padding:20px 32px;font-family:var(--display);font-size:22px;text-transform:uppercase;">Contact us <span>→</span></a>
       </div>
       <div data-reveal="" class="foot-grid" style="margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;border-top:1px solid var(--border);padding-top:56px;">
         <div>
@@ -605,7 +609,7 @@ class Component extends DCLogic {
       { name: "Audio for Advertising", href: "studio/index.html#ads", tags: ["Jingles", "MOGOs", "Brand anthems"],
         img: "assets/music-ads-session.jpg", imgAlt: "Vocalist tracking to picture in a Gray Spark booth",
         body: "We create custom, brand-aligned music and sound design that gives every campaign its own identity. From catchy jingles and MOGOs (musical logos) to full-fledged brand anthems, we craft music that connects with audiences and strengthens brand recall. Our work includes campaigns for ICC Champions Trophy, KIA, Samsung and SBI, amongst others." },
-      { name: "AI Leveraged Music & Sound Design", href: "ai-audio/index.html", tags: ["Audiobooks", "Podcasts", "Microdramas", "Audio tours"],
+      { name: "Audio Production for Content Houses", href: "ai-audio/index.html", tags: ["Audiobooks", "Podcasts", "Microdramas", "Audio tours"],
         img: "assets/ai-audio-session.jpg", imgAlt: "Team reviewing a session on the DAW in a Gray Spark control room",
         body: "We work with content houses to produce high volumes of audio at scale, combining AI with our creative and production expertise. From audiobooks and podcasts to microdramas and audio tours, we streamline voice production, music and sound design while maintaining the quality, consistency and creative direction each project demands." },
       { name: "Acoustic Consultancy", href: "contact/index.html", tags: ["Studios", "Live venues", "Theaters", "A/V setups"],
@@ -646,10 +650,10 @@ class Component extends DCLogic {
     const studios = [
       { n: "A", name: "Studio A", note: "the flagship", img: "assets/studio-a-live-room.jpg", specs: ["Spacious", "State of the art", "Outboard gear", "Mastering suite", "Neumann-powered Dolby Atmos 7.1.4"] },
       { n: "B", name: "Studio B", note: "one mic, one take", img: "assets/studio-b-room.jpg", specs: ["Compact", "Vocal recording", "Dubbing", "Editing"] },
-      { n: "C", name: "Studio C", note: "the ideas room", img: "assets/studio-c-room.jpg", specs: ["Artist room", "Programming suite"] },
-      { n: "X", name: "Studio X", note: "class in session", img: "assets/studio-x-room-2.jpg", specs: ["Academy studio", "Spacious", "Equipped for production"] },
+      { n: "C", name: "Studio C", note: "the ideas room", img: "assets/studio-c-room.jpg", specs: ["Artist room", "Programming suite", "Track lay room"] },
+      { n: "X", name: "Studio X", note: "class in session", img: "assets/studio-x-room-2.jpg", specs: ["Academy studio", "Production workstation", "Student sessions"] },
       { n: "Y", name: "Studio Y", note: "practice room", img: "assets/studio-y-room.jpg", specs: ["Academy studio", "Production workstation", "Student sessions"] },
-      { n: "Z", name: "Studio Z", note: "lab hours", img: "assets/studio-z-room.jpg", specs: ["Academy studio", "Equipped for production", "Open to students"] }
+      { n: "Z", name: "Studio Z", note: "lab hours", img: "assets/studio-z-room.jpg", specs: ["Academy studio", "Production workstation", "Student sessions"] }
     ].map((s) => ({ ...s, specLine: s.specs.join(" \u00b7 ") }));
 
     const T = [
@@ -856,7 +860,14 @@ class Component extends DCLogic {
       entries.forEach((en) => {
         this._vis[secId] = en.isIntersecting;
         const rec = this._players[secId];
-        if (rec && rec.ready) { try { en.isIntersecting ? rec.player.playVideo() : rec.player.pauseVideo(); } catch (e) {} }
+        if (rec && rec.ready) {
+          // In a story reel, only play while the showing chapter is a YouTube
+          // one; otherwise the next chapter's video would run hidden behind it.
+          const st = this._story && this._story[secId];
+          const ch = st && st.chapters[st.active];
+          const want = en.isIntersecting && (!st || (ch && ch.yt));
+          try { want ? rec.player.playVideo() : rec.player.pauseVideo(); } catch (e) {}
+        }
       });
     }, { threshold: 0 });
     io.observe(sec);
@@ -987,7 +998,7 @@ class Component extends DCLogic {
           const rec = this._players && this._players[id];
           const ch = chapters[active];
           if (rec && rec.ready) {
-            if (ch.yt) { let cur = ""; try { cur = (rec.player.getVideoData() || {}).video_id || ""; } catch (e) {} if (cur !== ch.yt) { if (fade) fade.style.opacity = "0"; try { rec.player.loadVideoById(ch.yt); } catch (e) {} } }
+            if (ch.yt) { let cur = ""; try { cur = (rec.player.getVideoData() || {}).video_id || ""; } catch (e) {} if (cur !== ch.yt) { if (fade) fade.style.opacity = "0"; try { rec.player.loadVideoById(ch.yt); } catch (e) {} } else { try { rec.player.playVideo(); if (fade && rec.player.getPlayerState() === 1) fade.style.opacity = "1"; } catch (e) {} } }
             else { try { rec.player.pauseVideo(); } catch (e) {} if (fade) fade.style.opacity = "0"; }
           } else if (!ch.yt && fade) fade.style.opacity = "0";
         }

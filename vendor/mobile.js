@@ -66,7 +66,7 @@
     }
     refreshCta();
     var tel = root.querySelector('.quick-contact a[href^="tel:"]');
-    var mail = root.querySelector('.quick-contact a[href^="mailto:"]');
+    var mail = root.querySelector('.quick-contact a[href^="mailto:"]') || root.querySelector('a[href^="mailto:"]');
     var meta = el("div", { "class": "gs-drawer-meta" });
     if (tel) { var t = el("a", { href: tel.getAttribute("href") }); t.textContent = tel.getAttribute("href").replace("tel:", "").replace(/^(\+91)(\d{5})(\d{5})$/, "$1 $2 $3"); meta.appendChild(t); }
     if (mail) { var m = el("a", { href: mail.getAttribute("href") }); m.textContent = mail.getAttribute("href").replace("mailto:", ""); meta.appendChild(m); }
